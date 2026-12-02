@@ -1,0 +1,203 @@
+/*
+ * Ularion — design tokens and base styles ("Trazado" direction).
+ *
+ * Bone paper, near-black ink and ONE signal color (vermilion). The visual language is
+ * that of a survey plan: measured hairlines, numbered annotations, nodes joined by lines.
+ * Vermilion #FF4A1C never carries small text on light surfaces (2.8:1); use --ul-signal-ink
+ * there. On ink surfaces vermilion passes AA (5.5:1).
+ *
+ * Fonts are self-hosted (OFL): Anybody (variable wght 100–900, wdth 50–150; display at wdth 75,
+ * body at wdth 100), Petrona italic (variable wght; accent words only) and JetBrains Mono (labels, data).
+ */
+
+@font-face {
+  font-family: 'Anybody';
+  src: url('/fonts/anybody-latin-standard.woff2') format('woff2-variations'),
+       url('/fonts/anybody-latin-standard.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Petrona';
+  src: url('/fonts/petrona-latin-wght-italic.woff2') format('woff2-variations'),
+       url('/fonts/petrona-latin-wght-italic.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono-latin-500-normal.woff2') format('woff2');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Primitives */
+  --ul-bone: 238 234 226;        /* #EEEAE2 page */
+  --ul-paper: 247 245 240;       /* #F7F5F0 raised surface */
+  --ul-sand: 227 222 211;        /* #E3DED3 sunken surface */
+  --ul-line: 211 206 196;        /* #D3CEC4 hairlines on bone */
+  --ul-ink: 18 19 20;            /* #121314 text, dark surfaces */
+  --ul-ink-2: 32 34 36;          /* #202224 raised dark surface */
+  --ul-graphite: 46 48 50;       /* #2E3032 lines on ink */
+  --ul-lead: 92 94 93;           /* #5C5E5D secondary text on bone (5.4:1) */
+  --ul-ash: 154 156 152;         /* #9A9C98 secondary text on ink (6.7:1) */
+  --ul-signal: 255 74 28;        /* #FF4A1C vermilion: marks, fills, text on ink only */
+  --ul-signal-hi: 255 106 64;    /* #FF6A40 hover on ink */
+  --ul-signal-ink: 184 48 11;    /* #B8300B vermilion for text on bone (5.0:1) */
+  --ul-ok: 47 122 79;            /* #2F7A4F */
+
+  --ul-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ul-font-sans: 'Anybody', ui-sans-serif, system-ui, sans-serif;
+  --ul-font-serif: 'Petrona', ui-serif, Georgia, serif;
+  --ul-font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+}
+
+.ul-root {
+  background: rgb(var(--ul-bone));
+  color: rgb(var(--ul-ink));
+  font-family: var(--ul-font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.ul-root ::selection { background: rgb(var(--ul-signal)); color: rgb(var(--ul-ink)); }
+.ul-root :focus-visible { outline: 2px solid rgb(var(--ul-signal-ink)); outline-offset: 3px; }
+.ul-dark :focus-visible { outline-color: rgb(var(--ul-signal)); }
+
+/* Display type: condensed, tight, heavy. */
+.ul-display {
+  font-family: var(--ul-font-sans);
+  font-stretch: 75%;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 0.9;
+}
+.ul-serif { font-family: var(--ul-font-serif); font-style: italic; font-weight: 300; font-stretch: normal; letter-spacing: -0.015em; }
+.ul-mono { font-family: var(--ul-font-mono); font-variant-numeric: tabular-nums; letter-spacing: 0.02em; }
+.ul-label {
+  font-family: var(--ul-font-mono);
+  font-size: 11px;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Survey-plan grid: faint measured lines behind a section. */
+.ul-grid {
+  background-image:
+    linear-gradient(rgb(var(--ul-line) / 0.55) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--ul-line) / 0.55) 1px, transparent 1px);
+  background-size: 96px 96px;
+  background-position: -1px -1px;
+}
+.ul-dark .ul-grid, .ul-grid-dark {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+/* Crop marks at the corners of a framed element. */
+.ul-crop { position: relative; }
+.ul-crop::before, .ul-crop::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: currentColor;
+  opacity: 0.55;
+  pointer-events: none;
+}
+.ul-crop::before { top: -7px; left: -7px; border-top: 1px solid; border-left: 1px solid; }
+.ul-crop::after { bottom: -7px; right: -7px; border-bottom: 1px solid; border-right: 1px solid; }
+
+/* Buttons: a "key" that sinks onto its shadow plate when pressed. */
+.ul-key {
+  --key-bg: rgb(var(--ul-ink));
+  --key-fg: rgb(var(--ul-bone));
+  --key-plate: rgb(var(--ul-signal));
+  position: relative;
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0 1.4rem;
+  background: var(--key-bg);
+  color: var(--key-fg);
+  font-weight: 600;
+  font-size: 16px;
+  letter-spacing: -0.005em;
+  box-shadow: 5px 5px 0 0 var(--key-plate);
+  transition: transform 0.25s var(--ul-ease), box-shadow 0.25s var(--ul-ease), background-color 0.2s;
+}
+.ul-key:hover { transform: translate(-2px, -2px); box-shadow: 7px 7px 0 0 var(--key-plate); }
+.ul-key:active { transform: translate(5px, 5px); box-shadow: 0 0 0 0 var(--key-plate); transition-duration: 0.08s; }
+.ul-key[disabled] { opacity: 0.6; pointer-events: none; }
+.ul-key-signal { --key-bg: rgb(var(--ul-signal)); --key-fg: rgb(var(--ul-ink)); --key-plate: rgb(var(--ul-bone)); }
+.ul-key-ghost {
+  --key-bg: transparent;
+  --key-fg: currentColor;
+  box-shadow: inset 0 0 0 1.5px currentColor;
+}
+.ul-key-ghost:hover { box-shadow: inset 0 0 0 1.5px currentColor; transform: none; background: rgb(var(--ul-ink) / 0.06); }
+.ul-dark .ul-key-ghost:hover { background: rgb(255 255 255 / 0.08); }
+
+/* Text link with a measured underline that draws in. */
+.ul-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1.5px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.4s var(--ul-ease);
+}
+.ul-link:hover, .ul-link:focus-visible { background-size: 100% 1.5px; }
+
+/* Reveal on scroll (driven by data-in set from an IntersectionObserver). */
+.ul-reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.8s var(--ul-ease), transform 0.8s var(--ul-ease); transition-delay: var(--d, 0ms); }
+.ul-reveal[data-in='true'] { opacity: 1; transform: none; }
+
+/* Hairline that draws itself (SVG paths with pathLength=1). */
+.ul-draw { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.4s var(--ul-ease); transition-delay: var(--d, 0ms); }
+[data-in='true'] .ul-draw, .ul-draw[data-in='true'] { stroke-dashoffset: 0; }
+
+@keyframes ul-blink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: 0.15; } }
+.ul-blink { animation: ul-blink 1.6s steps(1) infinite; }
+
+@keyframes ul-pulse { 0% { transform: scale(1); opacity: 0.55; } 100% { transform: scale(2.6); opacity: 0; } }
+.ul-pulse { animation: ul-pulse 2.4s var(--ul-ease) infinite; transform-origin: center; transform-box: fill-box; }
+
+@keyframes ul-marquee { to { transform: translateX(-50%); } }
+.ul-marquee { animation: ul-marquee 38s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ul-reveal { opacity: 1; transform: none; transition: none; }
+  .ul-draw { stroke-dashoffset: 0; transition: none; }
+  .ul-blink, .ul-pulse, .ul-marquee { animation: none; }
+  .ul-key, .ul-link { transition: none; }
+}
+
+/* Isotype brand animation: stroke draws, nodes land in order, the signal node drops last. */
+.ul-iso-anim .ul-iso-stroke { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ul-iso-draw 1.1s var(--ul-ease) 0.15s forwards; }
+.ul-iso-anim .ul-iso-node { transform-box: fill-box; transform-origin: center; transform: scale(0); animation: ul-iso-pop 0.5s var(--ul-ease) forwards; animation-delay: calc(0.25s + var(--i) * 0.32s); }
+.ul-iso-anim .ul-iso-signal { transform-box: fill-box; transform-origin: center; opacity: 0; transform: translateY(-18px); animation: ul-iso-drop 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 1.35s forwards; }
+@keyframes ul-iso-draw { to { stroke-dashoffset: 0; } }
+@keyframes ul-iso-pop { to { transform: scale(1); } }
+@keyframes ul-iso-drop { to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .ul-iso-anim .ul-iso-stroke, .ul-iso-anim .ul-iso-node, .ul-iso-anim .ul-iso-signal { animation: none; stroke-dashoffset: 0; transform: none; opacity: 1; }
+}
+
+/* Service plan: the active connection runs from the center to its node. */
+.ul-svc-run { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ul-iso-draw 0.7s var(--ul-ease) forwards; }
+@media (prefers-reduced-motion: reduce) { .ul-svc-run { animation: none; stroke-dashoffset: 0; } }
