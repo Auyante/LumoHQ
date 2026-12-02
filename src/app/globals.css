@@ -51,6 +51,12 @@
   --color-arena: #FFF7EC;
   --color-pizarra: #5B6375;
   --color-niebla: #E6E8EE;
+  --lumo-noche: 27 33 48;
+  --lumo-ambar: 242 163 58;
+  --lumo-brillo: 255 210 122;
+  --lumo-arena: 255 247 236;
+  --lumo-pizarra: 91 99 117;
+  --lumo-niebla: 230 232 238;
 
   /* shadcn/ui semantic tokens as RGB triplets (used by tailwind.config.ts).
      Light set: Arena page, white cards, Noche ink. */
@@ -66,6 +72,20 @@
   --ui-secondary: 230 232 238;
   --ui-secondary-foreground: 27 33 48;
   --ui-destructive: 212 64 47;
+}
+
+.ul-crm {
+  --lumo-noche: var(--ul-ink);
+  --lumo-ambar: var(--ul-signal);
+  --lumo-brillo: var(--ul-signal-hi);
+  --lumo-arena: var(--ul-bone);
+  --lumo-pizarra: var(--ul-lead);
+  --lumo-niebla: var(--ul-line);
+  --font-crm: var(--ul-font-sans); /* Anybody, loaded in src/styles/ularion.css */
+  --font-bricolage: var(--font-crm);
+  --font-figtree: var(--font-crm);
+  font-family: var(--font-crm);
+  color: rgb(var(--lumo-noche));
 }
 
 /* Dark set: Noche page, raised Noche cards, Arena ink. */
@@ -106,12 +126,12 @@ html {
   color: var(--color-noche);
   background-color: #FFFFFF;
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
   min-height: 100vh;
   position: relative;
   touch-action: manipulation;
