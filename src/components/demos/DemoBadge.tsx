@@ -29,7 +29,7 @@ export function DemoBadge({ locale, onToggleLocale, ownerToggle }: DemoBadgeProp
             className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-white/10 hover:bg-white/20 text-lumo-brillo transition-colors min-h-[36px]"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span className="hidden sm:inline">Volver a</span> Lumo HP
+            <span className="hidden sm:inline">Volver a</span> Ularion
           </Link>
           <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-lumo-ambar text-lumo-noche font-black text-[10px] tracking-wider uppercase">
             <Sparkles className="w-3 h-3" />
@@ -63,7 +63,7 @@ export function DemoBadge({ locale, onToggleLocale, ownerToggle }: DemoBadgeProp
           )}
 
           <Link
-            href="/#diagnostico"
+            href="/#contacto"
             className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-lumo-ambar hover:bg-lumo-brillo text-lumo-noche font-black text-xs transition-colors min-h-[36px] shadow-xs active:scale-95"
           >
             <span className="hidden sm:inline">Solicitar Mi Web con Reservas</span>

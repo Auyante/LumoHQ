@@ -2,6 +2,7 @@
 
 import React, { useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
+import { Lockup } from '@/components/ularion/Brand';
 import {
   Lock,
   Mail,
@@ -63,11 +64,12 @@ function LoginForm() {
     <div className="min-h-screen bg-lumo-noche flex flex-col justify-center items-center px-4 py-6 relative overflow-hidden">
       {/* Background ambient lighting */}
       <div className="absolute top-1/4 -left-32 w-96 h-96 bg-lumo-ambar/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-lumo-arena/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-md w-full relative z-10 space-y-6">
         {/* Brand Header */}
         <div className="text-center space-y-2">
+          <Lockup tone="bone" size={26} />
           <h1 className="text-xl font-black text-white">Panel Interno de Operaciones</h1>
           <p className="text-xs text-gray-400">
             Acceso encriptado y restringido para el equipo oficial de Midland-Odessa
@@ -155,15 +157,17 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen bg-lumo-noche flex items-center justify-center text-white text-sm">
-          Cargando pantalla de acceso...
-        </div>
-      }
-    >
-      <LoginForm />
-    </Suspense>
+    <div className="ul-crm">
+      <Suspense
+        fallback={
+          <div className="min-h-screen bg-lumo-noche flex items-center justify-center text-white text-sm">
+            Cargando pantalla de acceso...
+          </div>
+        }
+      >
+        <LoginForm />
+      </Suspense>
+    </div>
   );
 }
 

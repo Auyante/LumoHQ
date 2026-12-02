@@ -1,6 +1,6 @@
-import { LumoHome } from '@/components/lumo-home/LumoHome';
+import { UlarionHome } from '@/components/ularion-home/UlarionHome';
 
-/** Homepage composed from the web catalog pieces. FAQ JSON-LD is emitted by the FAQ section. */
+/** Homepage: Ularion identity ("Trazado"). The previous Lumo HP home stays in src/components/lumo-home. */
 export default function HomePage() {
-  return <LumoHome />;
+  return <UlarionHome />;
 }

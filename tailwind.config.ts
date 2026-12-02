@@ -19,13 +19,29 @@ const config: Config = {
     },
     extend: {
       colors: {
+        // Ularion ("Trazado"). Values live in src/styles/ularion.css as RGB triplets.
+        ul: {
+          bone: 'rgb(var(--ul-bone) / <alpha-value>)',
+          paper: 'rgb(var(--ul-paper) / <alpha-value>)',
+          sand: 'rgb(var(--ul-sand) / <alpha-value>)',
+          line: 'rgb(var(--ul-line) / <alpha-value>)',
+          ink: 'rgb(var(--ul-ink) / <alpha-value>)',
+          'ink-2': 'rgb(var(--ul-ink-2) / <alpha-value>)',
+          graphite: 'rgb(var(--ul-graphite) / <alpha-value>)',
+          lead: 'rgb(var(--ul-lead) / <alpha-value>)',
+          ash: 'rgb(var(--ul-ash) / <alpha-value>)',
+          signal: 'rgb(var(--ul-signal) / <alpha-value>)',
+          'signal-hi': 'rgb(var(--ul-signal-hi) / <alpha-value>)',
+          'signal-ink': 'rgb(var(--ul-signal-ink) / <alpha-value>)',
+          ok: 'rgb(var(--ul-ok) / <alpha-value>)',
+        },
         lumo: {
-          noche: '#1B2130',
-          ambar: '#F2A33A',
-          brillo: '#FFD27A',
-          arena: '#FFF7EC',
-          pizarra: '#5B6375',
-          niebla: '#E6E8EE',
+          noche: 'rgb(var(--lumo-noche) / <alpha-value>)',
+          ambar: 'rgb(var(--lumo-ambar) / <alpha-value>)',
+          brillo: 'rgb(var(--lumo-brillo) / <alpha-value>)',
+          arena: 'rgb(var(--lumo-arena) / <alpha-value>)',
+          pizarra: 'rgb(var(--lumo-pizarra) / <alpha-value>)',
+          niebla: 'rgb(var(--lumo-niebla) / <alpha-value>)',
         },
         // shadcn/ui semantic tokens, mapped to the Lumo palette so
         // components copied into src/components/ui render on-brand.
@@ -56,6 +72,9 @@ const config: Config = {
       fontFamily: {
         heading: ['var(--font-bricolage)', 'sans-serif'],
         sans: ['var(--font-figtree)', 'system-ui', 'sans-serif'],
+        display: ['Anybody', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        serif: ['Petrona', 'ui-serif', 'Georgia', 'serif'],
+        mono: ['JetBrains Mono', 'ui-monospace', 'Menlo', 'monospace'],
       },
       minHeight: {
         touch: '48px',

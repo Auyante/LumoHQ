@@ -1,9 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { Lockup } from '@/components/ularion/Brand';
 import { useI18n } from '@/lib/i18n';
 import {
   Menu,
@@ -24,7 +24,7 @@ export function Navbar() {
   };
 
   // The landing draws its own desk header.
-  // Admin and demo pages draw their own bars; the demos are a client's site, not Lumo's.
+  // Admin and demo pages draw their own bars.
   if (pathname === '/' || ['/diagnostico', '/admin', '/demo'].some((p) => pathname.startsWith(p))) return null;
 
   return (
@@ -33,14 +33,7 @@ export function Navbar() {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group focus:outline-hidden focus:ring-2 focus:ring-lumo-ambar rounded-lg p-1">
-            <Image
-              src="/logos/logo-encabezado_fondo-claro.svg"
-              alt="Lumo HP — Negocios Locales, Visibles"
-              width={160}
-              height={44}
-              priority
-              className="h-10 w-auto transition-transform group-hover:scale-105"
-            />
+            <Lockup tone="ink" size={26} className="transition-transform group-hover:scale-105" />
           </Link>
 
           {/* Desktop Nav */}

@@ -1,11 +1,11 @@
 {
-  "name": "Lumo HP — Negocios Locales, Visibles",
-  "short_name": "Lumo HP",
-  "description": "Presencia digital profesional para negocios locales en Midland-Odessa, Texas.",
+  "name": "Ularion — Negocios locales, conectados",
+  "short_name": "Ularion",
+  "description": "Presencia digital para negocios locales en Midland–Odessa, Texas.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#1B2130",
-  "theme_color": "#F2A33A",
+  "background_color": "#EEEAE2",
+  "theme_color": "#121314",
   "icons": [
     {
       "src": "/icons/icono-android_192.png",
@@ -16,7 +16,11 @@
       "src": "/icons/icono-web_512.png",
       "sizes": "512x512",
       "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
     }
   ]
 }
-

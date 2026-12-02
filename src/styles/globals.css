@@ -58,12 +58,12 @@ html {
   color: var(--color-noche);
   background-color: #FFFFFF;
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
 }
 
 body {
-  overflow-x: hidden;
+  overflow-x: clip;
   min-height: 100vh;
   position: relative;
   touch-action: manipulation;

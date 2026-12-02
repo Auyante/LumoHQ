@@ -1024,7 +1024,7 @@ export default function AdminCrmPage() {
                 Manejo de las 8 Objeciones Oficiales (Doc 03 Sección 1.3)
               </h3>
               <p className="text-xs text-lumo-pizarra mt-1">
-                Lo que dice el dueño vs la respuesta exacta aprobada para el equipo de Lumo HP.
+                Lo que dice el dueño vs la respuesta exacta aprobada para el equipo de Ularion.
               </p>
             </div>
 

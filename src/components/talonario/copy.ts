@@ -63,7 +63,7 @@ const es = {
 
   baTitle: 'Así te ven antes de entrar por tu puerta.',
   baLede: 'Alguien te recomienda y la otra persona te busca en Google. Si tu perfil tiene renglones vacíos, duda y llama al de al lado.',
-  before: 'Hoy', after: 'Con Lumo', searchQ: 'barbería en Midland', pName: 'Barbería Los Compadres',
+  before: 'Hoy', after: 'Con Ularion', searchQ: 'barbería en Midland', pName: 'Barbería Los Compadres',
   revB: '6 reseñas', revA: '6 reseñas · QR para pedir más', hB: 'Sin horario', hA: 'Abierto · Cierra a las 7 p. m.', wB: 'Sin página web', wA: 'barberialoscompadres.com · ES / EN',
   bCall: 'Llamar', bText: 'Texto', bBook: 'Reservar', bRev: 'Reseña',
   exNote: 'Negocio de ejemplo, para mostrar cómo se ve un perfil.', missing: 'falta', stampDone: 'Aprobado',
@@ -73,7 +73,7 @@ const es = {
   procTitle: 'Cinco días hábiles, una hoja por día.',
   procLede: 'El reloj arranca cuando nos mandas fotos y horario. Tú solo apareces al principio y al final.',
   dayWord: 'Día', stampDay: ['Pagado 50%', 'Recibido', 'Entregado', 'Entregado', 'Entregado', 'Aprobado'],
-  days: [['0', 'Firmas y empezamos', 'Contrato, factura y la mitad del montaje.', 'tú'], ['1', 'Nos cuentas tu negocio', 'Una llamada: fotos, logo, horario, servicios y el canal que quieres.', 'tú + Lumo'], ['2', 'Perfil y página', 'Tu dominio, tu perfil de Google completo y tu página bilingüe.', 'Lumo'], ['3', 'Botones conectados', 'Llamar, texto y tu canal extra. Enlace corto y QR de reseñas.', 'Lumo'], ['4', 'Revisión de calidad', 'Revisamos todo y te mandamos tu antes y después.', 'Lumo'], ['5', 'Apruebas', 'Una ronda de cambios, apruebas por escrito y pagas el resto.', 'tú']],
+  days: [['0', 'Firmas y empezamos', 'Contrato, factura y la mitad del montaje.', 'tú'], ['1', 'Nos cuentas tu negocio', 'Una llamada: fotos, logo, horario, servicios y el canal que quieres.', 'tú + Ularion'], ['2', 'Perfil y página', 'Tu dominio, tu perfil de Google completo y tu página bilingüe.', 'Ularion'], ['3', 'Botones conectados', 'Llamar, texto y tu canal extra. Enlace corto y QR de reseñas.', 'Ularion'], ['4', 'Revisión de calidad', 'Revisamos todo y te mandamos tu antes y después.', 'Ularion'], ['5', 'Apruebas', 'Una ronda de cambios, apruebas por escrito y pagas el resto.', 'tú']],
   pause: 'El reloj se detiene si falta la mitad del montaje o la información del día 1. Así nunca te cobramos por esperar.',
 
   calcTitle: '¿Cuánto te deja un cliente nuevo en un año?',
@@ -104,7 +104,7 @@ const es = {
   fmSource: '¿Cómo te llegan hoy los clientes nuevos?', fmContact: '¿Cómo te contactan tus clientes?', choose: 'Elige una opción',
   sourceOpts: ['De boca en boca', 'Me buscan en Google Maps', 'Por Facebook o Instagram', 'Pasan por enfrente', 'Otro'],
   contactOpts: ['Me llaman', 'Me mandan texto', 'Me escriben por WhatsApp', 'Por Instagram o Facebook', 'Llegan en persona'],
-  consent: 'Acepto recibir mi diagnóstico gratis por mensaje o WhatsApp de Lumo HP. Nada de spam ni mensajes masivos.',
+  consent: 'Acepto recibir mi diagnóstico gratis por mensaje o WhatsApp de Ularion. Nada de spam ni mensajes masivos.',
   fmSend: 'Mandar la nota', fmSending: 'Mandando…',
   errName: 'Escribe tu nombre (2 letras o más).', errBiz: 'Falta el nombre del negocio.', errPhone: 'Escribe un celular de 10 dígitos para contestarte.', errQs: 'Responde las dos preguntas de tu negocio.', errConsent: 'Marca la casilla para que te podamos mandar el diagnóstico.', errNet: 'No se pudo mandar. Revisa tu conexión e inténtalo otra vez.',
   outTitle: 'Tu copia', outText: 'Así nos llega tu nota.', outEmpty: 'aquí aparece lo que escribas en la nota.', outSent: 'Recibida', outDone: 'Te escribimos en menos de 24 horas hábiles con tu diagnóstico.',
@@ -175,7 +175,7 @@ const en: Copy = {
 
   baTitle: 'This is what customers see before they walk in.',
   baLede: 'Someone recommends you, and the other person looks you up on Google. If your profile has blank lines, they hesitate and call the place next door.',
-  before: 'Today', after: 'With Lumo', searchQ: 'barber shop in Midland', pName: 'Los Compadres Barber Shop',
+  before: 'Today', after: 'With Ularion', searchQ: 'barber shop in Midland', pName: 'Los Compadres Barber Shop',
   revB: '6 reviews', revA: '6 reviews · QR to ask for more', hB: 'No hours listed', hA: 'Open · Closes 7 PM', wB: 'No website', wA: 'barberialoscompadres.com · EN / ES',
   bCall: 'Call', bText: 'Text', bBook: 'Book', bRev: 'Review',
   exNote: 'Example business, to show how a profile looks.', missing: 'missing', stampDone: 'Approved',
@@ -185,7 +185,7 @@ const en: Copy = {
   procTitle: 'Five business days, one sheet a day.',
   procLede: 'The clock starts when you send photos and hours. You only show up at the start and at the end.',
   dayWord: 'Day', stampDay: ['50% paid', 'Received', 'Delivered', 'Delivered', 'Delivered', 'Approved'],
-  days: [['0', 'Sign and start', 'Contract, invoice and half of the setup.', 'you'], ['1', 'Tell us about your business', 'One call: photos, logo, hours, services and the channel you want.', 'you + Lumo'], ['2', 'Profile and page', 'Your domain, a complete Google profile and your bilingual page.', 'Lumo'], ['3', 'Buttons connected', 'Call, text and your extra channel. Short link and review QR.', 'Lumo'], ['4', 'Quality check', 'We check everything and send you your before and after.', 'Lumo'], ['5', 'You approve', 'One round of changes, written approval, then you pay the rest.', 'you']],
+  days: [['0', 'Sign and start', 'Contract, invoice and half of the setup.', 'you'], ['1', 'Tell us about your business', 'One call: photos, logo, hours, services and the channel you want.', 'you + Ularion'], ['2', 'Profile and page', 'Your domain, a complete Google profile and your bilingual page.', 'Ularion'], ['3', 'Buttons connected', 'Call, text and your extra channel. Short link and review QR.', 'Ularion'], ['4', 'Quality check', 'We check everything and send you your before and after.', 'Ularion'], ['5', 'You approve', 'One round of changes, written approval, then you pay the rest.', 'you']],
   pause: 'The clock pauses if the first half or the Day 1 information is missing. So you never pay for waiting.',
 
   calcTitle: 'What is one new customer worth to you in a year?',
@@ -216,7 +216,7 @@ const en: Copy = {
   fmSource: 'How do new customers find you today?', fmContact: 'How do customers contact you?', choose: 'Pick one',
   sourceOpts: ['Word of mouth', 'They search Google Maps', 'Facebook or Instagram', 'They drive by', 'Other'],
   contactOpts: ['They call me', 'They text me', 'They message on WhatsApp', 'Instagram or Facebook', 'They walk in'],
-  consent: 'I agree to get my free review by text or WhatsApp from Lumo HP. No spam, no mass messages.',
+  consent: 'I agree to get my free review by text or WhatsApp from Ularion. No spam, no mass messages.',
   fmSend: 'Send the order', fmSending: 'Sending…',
   errName: 'Add your name (2 letters or more).', errBiz: 'Add your business name.', errPhone: 'Add a 10-digit cell number so we can reply.', errQs: 'Answer the two questions about your business.', errConsent: 'Check the box so we can send you the review.', errNet: 'It didn’t send. Check your connection and try again.',
   outTitle: 'Your copy', outText: 'This is how your order reaches us.', outEmpty: 'what you write on the order shows up here.', outSent: 'Received', outDone: 'We’ll message you within 24 business hours with your review.',

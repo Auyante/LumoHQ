@@ -1,6 +1,42 @@
-# Lumo HP — Negocios Locales, Visibles
+# Ularion — Negocios locales, conectados
 
-> **Plataforma web integral, comercial, operativa y financiera para digitalizar y posicionar negocios locales latinos en Midland-Odessa, Texas.**
+> **Plataforma web, comercial, operativa y financiera para la presencia digital de negocios locales en Midland–Odessa, Texas.**
+> Ularion es el nuevo nombre comercial de Lumo HP (rebranding 2026-12, rama `feature/ularion-rebrand`).
+> La identidad visual es una **propuesta pendiente de aprobación**. Ver `docs/ularion/`.
+
+## Rebranding Ularion: qué cambió
+
+- **Home nueva** (`src/app/page.tsx` → `src/components/ularion-home/`). Identidad "Trazado":
+  - Fondo hueso, tinta casi negra y bermellón como único acento.
+  - Nube 3D de puntos que forma el isotipo al bajar.
+  - Servicio como plano, método como regla de medición, precios como ficha técnica.
+  - La home anterior sigue en `src/components/lumo-home/`, sin uso.
+- **Sistema de diseño**:
+  - `DESIGN.md` y tokens `--ul-*` en `src/styles/ularion.css`; clases Tailwind `ul.*`.
+  - Fuentes OFL servidas desde el propio sitio: Anybody, Petrona itálica y JetBrains Mono.
+- **Marca**:
+  - `public/brand/`: isotipo, logotipo, monocromo y versiones para fondo claro y oscuro.
+  - Favicon, íconos e imagen OG regenerados con `scripts/ularion-brand-assets.py`.
+  - Componentes `src/components/ularion/Brand.tsx`.
+- **CRM y login**:
+  - Mismos componentes y lógica. Las clases `lumo-*` leen variables CSS que `.ul-crm` remapea a la paleta Ularion.
+  - Las páginas que no se migraron conservan los valores anteriores.
+- **Textos visibles**: "Lumo HP" pasa a "Ularion" en la UI. No se renombraron identificadores, cookies, variables de entorno, correos, base de datos ni directorios.
+- **Documentación**: `docs/ularion/CAMBIOS-TECNICOS.md`, `PRUEBAS.md`, `PENDIENTES.md`, `AGENTES.md`, `LAB.md`, `DIRECCIONES.md` y `PR.md`.
+
+### Capturas
+```bash
+bash scripts/ularion-capturas.sh            # home Ularion (escritorio, tablet, móvil) + login
+bash scripts/ularion-capturas.sh --antes    # + home anterior de Lumo HP para la comparativa
+# → docs/ularion/capturas/
+```
+Requiere Chrome y `puppeteer-core`; por defecto el de `~/proyectos/lab-3d`, o se define con `PUPPETEER_CORE=`.
+
+### Regenerar los recursos de marca
+```bash
+python3 -m venv .venv-brand && .venv-brand/bin/pip install fonttools brotli resvg-py pillow
+.venv-brand/bin/python scripts/ularion-brand-assets.py
+```
 
 ---
 
@@ -21,7 +57,7 @@
 
 - **Framework Web:** [Next.js 15](https://nextjs.org/) (App Router, Server & Client Components)
 - **Lenguaje:** TypeScript (Strict mode)
-- **Estilos & Diseño:** Tailwind CSS, tipografías locales WOFF2 (`Bricolage Grotesque` y `Figtree`), paleta oficial (`Noche #1B2130`, `Ámbar #F2A33A`, `Brillo #FFD27A`, `Arena #FFF7EC`, `Pizarra #5B6375`, `Niebla #E6E8EE`).
+- **Estilos & Diseño:** Tailwind CSS 3. Ularion: tokens `--ul-*` (hueso `#EEEAE2`, tinta `#121314`, bermellón `#FF4A1C`), fuentes WOFF2 locales `Anybody`, `Petrona`, `JetBrains Mono` (ver `DESIGN.md`). Páginas heredadas aún con tokens Lumo (`Bricolage Grotesque`, `Figtree`).
 - **Iconografía:** [Lucide React](https://lucide.dev/) (100% iconos vectoriales SVG, Cero Emojis).
 - **Base de Datos & ORM:** Prisma ORM con SQLite / Local Persistence Engine.
 - **Autenticación & Seguridad:** RBAC con cookies `HttpOnly`, `SameSite=Strict`, HMAC-SHA256 y hashing de contraseñas con PBKDF2 + SHA-512 + Sal de 16 bytes.

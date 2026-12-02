@@ -1,15 +1,16 @@
 import type { Metadata, Viewport } from 'next';
 import '@/styles/globals.css';
 import './globals.css';
+import '@/styles/ularion.css';
 import { I18nProvider } from '@/lib/i18n';
 import { Navbar } from '@/components/layout/Navbar';
 import { Footer } from '@/components/layout/Footer';
 import { TopProgressBar } from '@/components/layout/TopProgressBar';
 
 export const metadata: Metadata = {
-  title: 'Lumo HP — Negocios Locales, Visibles | Midland-Odessa, Texas',
+  title: 'Ularion — Negocios locales, conectados | Midland–Odessa, Texas',
   description:
-    'Que te encuentren en Google y te puedan llamar, escribir o reservar en un clic. Perfil de Google optimizado, web bilingüe ultra-rápida y contacto directo para negocios latinos en Midland-Odessa, TX.',
+    'Perfil de Google completo, página en inglés y español y contacto de un toque para negocios locales en Midland–Odessa, TX. Listo en 5 días hábiles.',
   metadataBase: new URL('https://lumohp.com'),
   manifest: '/site.webmanifest',
   icons: {
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
       { url: '/icons/favicon_16.png', sizes: '16x16', type: 'image/png' },
       { url: '/icons/favicon_32.png', sizes: '32x32', type: 'image/png' },
       { url: '/icons/favicon_48.png', sizes: '48x48', type: 'image/png' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
       { url: '/favicon.ico' },
     ],
     apple: [
@@ -24,17 +26,17 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: 'Lumo HP — Negocios Locales, Visibles',
+    title: 'Ularion — Negocios locales, conectados',
     description:
-      'Que te encuentren en Google y te puedan llamar, escribir o reservar en un clic. Plataforma web y Google Maps para negocios locales en Midland-Odessa, TX.',
+      'Perfil de Google completo, página bilingüe y contacto de un toque para negocios locales en Midland–Odessa, TX.',
     url: 'https://lumohp.com',
-    siteName: 'Lumo HP',
+    siteName: 'Ularion',
     images: [
       {
         url: '/images/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Lumo HP — Negocios Locales, Visibles',
+        alt: 'Ularion — Negocios locales, conectados',
       },
     ],
     locale: 'es_US',
@@ -42,15 +44,15 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Lumo HP — Negocios Locales, Visibles',
+    title: 'Ularion — Negocios locales, conectados',
     description:
-      'Que te encuentren en Google y te puedan llamar, escribir o reservar en un clic.',
+      'Perfil de Google completo, página bilingüe y contacto de un toque para negocios locales.',
     images: ['/images/og-image.png'],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: '#1B2130',
+  themeColor: '#EEEAE2',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
