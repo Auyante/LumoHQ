@@ -102,6 +102,7 @@ function Header({ t }: { t: UlarionCopy }) {
 function Hero({ t }: { t: UlarionCopy }) {
   const wrapRef = useRef<HTMLElement>(null);
   const progressRef = useRef(0);
+  const stickyRef = useRef<HTMLDivElement>(null);
   const [stats, setStats] = useState<FieldStats>({ nodes: 0, links: 0, assembly: 0 });
 
   useEffect(() => {
@@ -111,7 +112,10 @@ function Hero({ t }: { t: UlarionCopy }) {
     const read = () => {
       raf = 0;
       const r = el.getBoundingClientRect();
-      const span = r.height - window.innerHeight;
+      // Sticky travel measured from the pinned panel (100svh − header), not window.innerHeight: on phones
+      // innerHeight changes as the URL bar hides/shows mid-scroll, which made the assembly jump.
+      const pinned = (stickyRef.current?.offsetHeight ?? window.innerHeight) + 64;
+      const span = r.height - pinned;
       progressRef.current = span > 0 ? Math.max(0, Math.min(1, -r.top / (span * 0.85))) : 0;
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(read); };
@@ -122,8 +126,8 @@ function Hero({ t }: { t: UlarionCopy }) {
   }, []);
 
   return (
-    <section ref={wrapRef} id="top" className="relative h-[190vh] md:h-[210vh]" aria-labelledby="hero-title">
-      <div className="sticky top-16 h-[calc(100svh-4rem)] overflow-hidden">
+    <section ref={wrapRef} id="top" className="relative h-[190svh] md:h-[210vh]" aria-labelledby="hero-title">
+      <div ref={stickyRef} className="sticky top-16 h-[calc(100svh-4rem)] overflow-hidden">
         <div aria-hidden className="ul-grid absolute inset-0 opacity-60" />
         <ConstellationField progressRef={progressRef} onStats={setStats} label={t.heroCanvasLabel} className="absolute inset-0 h-full w-full" />
         {/* Keeps the copy legible over the lattice on narrow screens. */}

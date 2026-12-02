@@ -72,14 +72,22 @@ export function ConstellationField({
     let raf = 0, inView = true, pageVisible = !document.hidden, last = performance.now(), t = 0, statT = 0;
     let builtFor: boolean | null = null; // population is rebuilt only when the mobile/desktop size class changes
     let proj: { x: number; y: number; z: number; iso: boolean }[] = [];
+    // Displayed progress eases toward the scroll value, so touch momentum (scroll events arriving in
+    // bursts on phones) reads as one continuous motion instead of steps.
+    let pShown = Math.max(0, Math.min(1, progressRef.current));
+    // Link strokes are batched by alpha level: one stroke() per level instead of one per link.
+    const LEVELS = 24;
+    const buckets: number[][] = Array.from({ length: LEVELS + 1 }, () => []);
 
     const setup = () => {
       const r = canvas.getBoundingClientRect();
-      w = r.width; h = r.height;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      mobile = r.width < 768;
+      const nextDpr = Math.min(window.devicePixelRatio || 1, mobile ? 1.5 : 2);
+      // Skip no-op resizes: assigning canvas.width reallocates and clears the bitmap.
+      if (r.width === w && r.height === h && nextDpr === dpr && builtFor === mobile) return;
+      w = r.width; h = r.height; dpr = nextDpr;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
-      mobile = w < 768;
       if (builtFor === mobile) return;
       builtFor = mobile;
 
@@ -115,7 +123,10 @@ export function ConstellationField({
     const frame = (now: number) => {
       const dt = Math.min(64, now - last); last = now;
       if (!reduce) t += dt / 1000;
-      const p = reduce ? 1 : Math.max(0, Math.min(1, progressRef.current));
+      const target = reduce ? 1 : Math.max(0, Math.min(1, progressRef.current));
+      pShown += (target - pShown) * (1 - Math.exp(-dt / 110));
+      if (reduce || Math.abs(target - pShown) < 0.0005) pShown = target;
+      const p = pShown;
       const e = ease(p);
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -168,10 +179,19 @@ export function ConstellationField({
           const depth = 0.55 + 0.45 * (1 - (a.z + b.z + 2) / 4);
           const isoLink = a.iso && b.iso && e > 0.3;
           const alpha = isoLink ? 0.25 + 0.5 * e : k * 0.32 * depth * (1 - e * 0.55);
-          ctx.strokeStyle = `rgba(${INK[0]},${INK[1]},${INK[2]},${alpha.toFixed(3)})`;
-          ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+          const lv = Math.round(Math.min(1, alpha) * LEVELS);
+          if (lv > 0) buckets[lv].push(a.x, a.y, b.x, b.y);
           links++;
         }
+      }
+      for (let lv = 1; lv <= LEVELS; lv++) {
+        const seg = buckets[lv];
+        if (!seg.length) continue;
+        ctx.strokeStyle = `rgba(${INK[0]},${INK[1]},${INK[2]},${(lv / LEVELS).toFixed(3)})`;
+        ctx.beginPath();
+        for (let s = 0; s < seg.length; s += 4) { ctx.moveTo(seg[s], seg[s + 1]); ctx.lineTo(seg[s + 2], seg[s + 3]); }
+        ctx.stroke();
+        seg.length = 0;
       }
 
       // The assembled mark itself, drawn over the chained points once it has formed.
@@ -269,10 +289,11 @@ export function ConstellationField({
     document.addEventListener('visibilitychange', onVis);
 
     const onMove = (ev: PointerEvent) => {
-      if (!inView || reduce) return;
+      // Touch is ignored entirely: a scroll gesture would otherwise yank the cloud's tilt (nx/ny).
+      if (!inView || reduce || ev.pointerType !== 'mouse') return;
       const r = canvas.getBoundingClientRect();
       pointer.x = ev.clientX - r.left; pointer.y = ev.clientY - r.top;
-      pointer.active = pointer.x >= 0 && pointer.y >= 0 && pointer.x <= r.width && pointer.y <= r.height && ev.pointerType !== 'touch';
+      pointer.active = pointer.x >= 0 && pointer.y >= 0 && pointer.x <= r.width && pointer.y <= r.height;
       pointer.nx = (pointer.x / r.width - 0.5) * 2; pointer.ny = (pointer.y / r.height - 0.5) * 2;
     };
     const onLeave = () => { pointer.active = false; };
