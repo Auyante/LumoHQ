@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
+import { Lockup } from '@/components/ularion/Brand';
 import {
   Target, Kanban, DollarSign, CalendarCheck, UserCheck, QrCode, Users, ShieldAlert,
   Globe, LogOut, Menu, X, type LucideIcon,
@@ -95,8 +96,8 @@ export function AdminNav() {
     <>
       <nav aria-label="Administración" className="bg-lumo-noche text-white sticky top-0 z-40 border-b border-white/10 print:hidden">
         <div className="max-w-7xl mx-auto px-4 md:px-6 h-14 flex items-center gap-4">
-          <Link href="/admin/crm" className="shrink-0 inline-flex items-baseline gap-1.5 font-heading font-black text-lg tracking-tight">
-            <span>lumo</span><span className="text-[10px] font-bold text-lumo-ambar tracking-widest">HP</span>
+          <Link href="/admin/crm" className="shrink-0 inline-flex items-center">
+            <Lockup tone="bone" size={20} />
           </Link>
 
           <ul className="hidden xl:flex items-center gap-0.5 min-w-0">
@@ -106,7 +107,7 @@ export function AdminNav() {
               return (
                 <li key={i.href}>
                   <Link href={i.href} aria-current={active ? 'page' : undefined} title={i.name}
-                    className={`inline-flex items-center gap-1.5 h-9 px-2.5 rounded-lg text-[13px] font-semibold transition-colors ${active ? 'bg-white/10 text-white shadow-[inset_0_-2px_0_#F2A33A]' : 'text-white/70 hover:text-white hover:bg-white/5'}`}>
+                    className={`inline-flex items-center gap-1.5 h-9 px-2.5 rounded-lg text-[13px] font-semibold transition-colors ${active ? 'bg-white/10 text-white shadow-[inset_0_-2px_0_rgb(var(--lumo-ambar))]' : 'text-white/70 hover:text-white hover:bg-white/5'}`}>
                     <Icon className={`w-4 h-4 ${active ? 'text-lumo-ambar' : ''}`} aria-hidden="true" />{i.short}
                   </Link>
                 </li>

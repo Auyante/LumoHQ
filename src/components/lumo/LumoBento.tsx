@@ -383,7 +383,7 @@ function ChannelsTile() {
 
 function ProfileTile() {
   const { on, reduced } = React.useContext(Shown);
-  const [mode, setMode] = React.useState<"Hoy" | "Con Lumo">("Con Lumo");
+  const [mode, setMode] = React.useState<"Hoy" | "Con Ularion">("Con Ularion");
   const done = mode === "Hoy" ? BEFORE.filter(Boolean).length : PROFILE.length;
   const t = on || reduced ? done / PROFILE.length : 0;
   const R = 62;
@@ -417,7 +417,7 @@ function ProfileTile() {
         </p>
       </div>
       <div className="mt-4 flex justify-center">
-        <Pills label="Comparar perfil" value={mode} options={["Hoy", "Con Lumo"]} onChange={setMode} />
+        <Pills label="Comparar perfil" value={mode} options={["Hoy", "Con Ularion"]} onChange={setMode} />
       </div>
     </Tile>
   );

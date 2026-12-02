@@ -4,6 +4,7 @@ import Image from 'next/image';
 import React, { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
+import { Lockup } from '@/components/ularion/Brand';
 import {
   PauseCircle,
   PlayCircle,
@@ -120,8 +121,8 @@ function PortalContent() {
       <header className="bg-white border-b border-lumo-niebla px-4 sm:px-6 py-4">
         <div className="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <Link href="/" className="font-heading font-extrabold text-xl text-lumo-noche">
-              LUMO<span className="text-lumo-ambar">HP</span>
+            <Link href="/" className="inline-flex">
+              <Lockup tone="ink" size={20} />
             </Link>
             <span className="text-xs font-bold px-2.5 py-1 rounded-full bg-amber-100 text-amber-900">
               Portal del Cliente
@@ -423,7 +424,7 @@ function PortalContent() {
                 Checklist de Recolección de Datos (Día 1)
               </h2>
               <p className="text-xs text-lumo-pizarra mt-1">
-                La regla operativa de Lumo HP requiere completar estos puntos para activar el plazo de 5 días hábiles.
+                La regla operativa de Ularion requiere completar estos puntos para activar el plazo de 5 días hábiles.
               </p>
             </div>
 
@@ -521,13 +522,13 @@ function PortalContent() {
             <div>
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-900 border border-emerald-200 text-xs font-bold mb-2">
                 <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                <span>Política &ldquo;Cero Contraseñas&rdquo; de Lumo HP</span>
+                <span>Política &ldquo;Cero Contraseñas&rdquo; de Ularion</span>
               </div>
               <h2 className="text-xl font-heading font-bold text-lumo-noche">
                 Tú mantienes el control total de tus cuentas
               </h2>
               <p className="text-xs text-lumo-pizarra mt-1">
-                Lumo HP jamás te pedirá contraseñas personales o bancarias. Todo se gestiona por invitación de administrador.
+                Ularion jamás te pedirá contraseñas personales o bancarias. Todo se gestiona por invitación de administrador.
               </p>
             </div>
 
@@ -539,7 +540,7 @@ function PortalContent() {
                   onClick={() => setExpandedFaq(expandedFaq === 'google' ? null : 'google')}
                   className="w-full flex justify-between items-center text-left text-xs font-bold text-lumo-noche"
                 >
-                  <span>1. ¿Cómo invitar a Lumo HP a tu Perfil de Google Business?</span>
+                  <span>1. ¿Cómo invitar a Ularion a tu Perfil de Google Business?</span>
                   {expandedFaq === 'google' ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
                 </button>
                 {expandedFaq === 'google' && (
@@ -547,7 +548,7 @@ function PortalContent() {
                     <p>1. Entra a Google y busca el nombre exacto de tu negocio.</p>
                     <p>2. Haz clic en los tres puntos verticales (Menú) → <strong>Configuración del perfil de negocio</strong>.</p>
                     <p>3. Selecciona <strong>Administradores</strong> → <strong>Agregar</strong>.</p>
-                    <p>4. Ingresa el correo de Lumo HP: <strong>operaciones@lumohp.com</strong> y asígnale el rol de <em>Administrador</em>.</p>
+                    <p>4. Ingresa el correo de Ularion: <strong>operaciones@lumohp.com</strong> y asígnale el rol de <em>Administrador</em>.</p>
                   </div>
                 )}
               </div>
@@ -638,7 +639,7 @@ function PortalContent() {
               </div>
 
               <p className="text-xs text-slate-700 leading-relaxed">
-                Al hacer clic en este botón confirmas que has revisado tu página web, verificado los botones de contacto y estás 100% satisfecho con el trabajo técnico entregado por Lumo HP. Esto desbloquea el pago del 50% restante y activa el mantenimiento mensual.
+                Al hacer clic en este botón confirmas que has revisado tu página web, verificado los botones de contacto y estás 100% satisfecho con el trabajo técnico entregado por Ularion. Esto desbloquea el pago del 50% restante y activa el mantenimiento mensual.
               </p>
 
               {approvalSuccess || project.finalPaid ? (
@@ -683,7 +684,7 @@ function PortalContent() {
                   src="/images/sticker_resenas_1200x1200.png"
                   width={192}
                   height={192}
-                  alt="Sticker de Reseñas Lumo HP"
+                  alt="Plantilla de sticker para reseñas con espacio para el código QR del negocio"
                   className="w-48 h-48 mx-auto rounded-xl shadow-md object-contain bg-white p-2"
                 />
                 <span className="text-[11px] font-bold text-lumo-pizarra block">

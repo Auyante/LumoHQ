@@ -1,9 +1,9 @@
 'use client';
 
 import React from 'react';
-import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { Lockup } from '@/components/ularion/Brand';
 import { useI18n } from '@/lib/i18n';
 import {
   MapPin,
@@ -18,7 +18,7 @@ export function Footer() {
   const pathname = usePathname();
 
   // The landing draws its own footer.
-  // Admin and demo pages draw their own bars; the demos are a client's site, not Lumo's.
+  // Admin and demo pages draw their own bars.
   if (pathname === '/' || ['/diagnostico', '/admin', '/demo'].some((p) => pathname.startsWith(p))) return null;
 
   return (
@@ -28,13 +28,7 @@ export function Footer() {
           {/* Col 1: Brand & Mission */}
           <div className="md:col-span-2 space-y-4">
             <Link href="/" className="inline-block">
-              <Image
-                src="/logos/logo-encabezado_fondo-oscuro.svg"
-                alt="Lumo HP"
-                width={160}
-                height={44}
-                className="h-10 w-auto"
-              />
+              <Lockup tone="bone" size={26} />
             </Link>
             <p className="text-sm text-gray-300 max-w-sm leading-relaxed">
               Plataforma digital integral para negocios locales latinos en Midland-Odessa, Texas. Presencia en Google Maps, páginas bilingües ultra-rápidas, contacto directo y reputación verificada.

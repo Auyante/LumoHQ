@@ -7,21 +7,11 @@ import {
   PauseCircle, PenLine, Phone, Plus, Search, Star, Store, Armchair, Scissors, Sparkles, Users,
 } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
+import { Lockup } from '@/components/ularion/Brand';
 import { COPY, CONTACT, type Copy } from './copy';
 import { Phone3D } from './Phone3D';
 import { LiveSimulator } from './LiveSimulator';
 import './talonario.css';
-
-function LumoMark({ className }: { className?: string }) {
-  return (
-    <svg viewBox="-28 -28 604 216" className={className} aria-hidden="true">
-      <path d="M12 12V148M60 72V110A38 38 0 0 0 136 110M136 72V148M184 72V148M184 106A34 34 0 0 1 252 106V148M252 106A34 34 0 0 1 320 106V148" fill="none" stroke="currentColor" strokeWidth="24" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx="400" cy="110" r="38" fill="none" stroke="#F2A33A" strokeWidth="24" />
-      <circle cx="400" cy="110" r="11" fill="#F2A33A" />
-      <path d="M470.5 64.5 V95.5 M495.5 64.5 V95.5 M470.5 80 H495.5 M511 95.5 V64.5 H521 A9.5 9.5 0 0 1 521 83.5 H511" fill="none" stroke="#F2A33A" strokeWidth="9" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
 
 function LangSwitch({ paper, away }: { paper?: boolean; away?: boolean }) {
   const { locale, setLocale } = useI18n();
@@ -67,7 +57,7 @@ function Hero({ t }: { t: Copy }) {
           <article className="sheet perf nota">
             <div className="sheet-pad">
               <div className="letterhead">
-                <div className="mark"><LumoMark /><small>{t.tagline}</small></div>
+                <div className="mark"><Lockup tone="ink" size={27} /><small>{t.tagline}</small></div>
                 <div className="folio">
                   <span>{t.notaNo}</span><b>0001</b><span suppressHydrationWarning>{today}</span>
                   <LangSwitch paper />
@@ -445,7 +435,7 @@ export function Landing() {
     <div className="tal" lang={locale}>
       <header className={`desk-top${headAway ? '' : ' bare'}`}>
         <div className="wrap">
-          <Link className={`logo${headAway ? '' : ' away'}`} href="/" aria-label="Lumo HP"><LumoMark /></Link>
+          <Link className={`logo${headAway ? '' : ' away'}`} href="/"><Lockup tone="bone" size={21} /></Link>
           <nav className="desk-nav" aria-label={locale === 'es' ? 'Secciones' : 'Sections'}>
             {t.nav.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
           </nav>
@@ -478,8 +468,8 @@ export function Landing() {
 
       <footer className="foot">
         <div className="wrap">
-          <div className="row"><LumoMark className="lg" /><span>{t.foot}</span></div>
-          <nav aria-label="Lumo HP">{t.footLinks.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}</nav>
+          <div className="row"><Lockup tone="bone" size={18} /><span>{t.foot}</span></div>
+          <nav aria-label="Ularion">{t.footLinks.map(([href, label]) => <Link key={href} href={href}>{label}</Link>)}</nav>
           <p className="ftc"><b>{t.ftcTitle}</b> {t.ftc}</p>
         </div>
       </footer>

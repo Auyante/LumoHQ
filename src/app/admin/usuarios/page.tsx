@@ -482,7 +482,7 @@ export default function AdminUsuariosPage() {
                     <button
                       type="button"
                       onClick={() => setNewPassword(generateAutoPassword())}
-                      className="text-[11px] text-lumo-ambar font-bold hover:underline flex items-center gap-1"
+                      className="text-[11px] text-ul-signal-ink font-bold hover:underline flex items-center gap-1"
                     >
                       <Sparkles className="w-3 h-3" />
                       <span>Generar Otra</span>
@@ -540,7 +540,7 @@ export default function AdminUsuariosPage() {
                   <button
                     type="button"
                     onClick={() => setChangePasswordInput(generateAutoPassword())}
-                    className="text-[11px] text-lumo-ambar font-bold hover:underline flex items-center gap-1"
+                    className="text-[11px] text-ul-signal-ink font-bold hover:underline flex items-center gap-1"
                   >
                     <Sparkles className="w-3 h-3" />
                     <span>Auto-generar</span>
