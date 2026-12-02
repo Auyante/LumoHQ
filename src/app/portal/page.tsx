@@ -619,7 +619,7 @@ function PortalContent() {
             {/* Embedded mockup view */}
             <div className="rounded-2xl border-2 border-lumo-niebla overflow-hidden bg-slate-900 shadow-inner">
               <div className="p-2 bg-slate-800 text-slate-300 text-xs flex items-center justify-between font-mono">
-                <span>https://lumohp.com{project.previewDemoUrl}</span>
+                <span>https://ularion.com{project.previewDemoUrl}</span>
                 <span className="text-[10px] text-emerald-400">● 100% Responsive</span>
               </div>
               <iframe

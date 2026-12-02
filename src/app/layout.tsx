@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: 'Ularion — Negocios locales, conectados | Midland–Odessa, Texas',
   description:
     'Perfil de Google completo, página en inglés y español y contacto de un toque para negocios locales en Midland–Odessa, TX. Listo en 5 días hábiles.',
-  metadataBase: new URL('https://lumohp.com'),
+  metadataBase: new URL('https://ularion.com'),
   manifest: '/site.webmanifest',
   icons: {
     icon: [
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     title: 'Ularion — Negocios locales, conectados',
     description:
       'Perfil de Google completo, página bilingüe y contacto de un toque para negocios locales en Midland–Odessa, TX.',
-    url: 'https://lumohp.com',
+    url: 'https://ularion.com',
     siteName: 'Ularion',
     images: [
       {
