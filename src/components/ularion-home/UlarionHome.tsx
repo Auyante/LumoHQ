@@ -10,7 +10,7 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowRight, Menu, X } from 'lucide-react';
 import { useI18n } from '@/lib/i18n';
 import { ULARION_COPY, type UlarionCopy } from './copy';
-import { ConstellationField, type FieldStats } from './ConstellationField';
+import { ConstellationField, PIN_QUERY, type FieldStats } from './ConstellationField';
 import { Cases, Faq, Method, Pricing, Request, Rules, Service } from './sections';
 import { Isotype, Lockup, Wordmark } from '@/components/ularion/Brand';
 
@@ -103,45 +103,66 @@ function Hero({ t }: { t: UlarionCopy }) {
   const wrapRef = useRef<HTMLElement>(null);
   const progressRef = useRef(0);
   const stickyRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const copyRef = useRef<HTMLDivElement>(null);
   const [stats, setStats] = useState<FieldStats>({ nodes: 0, links: 0, assembly: 0 });
 
   useEffect(() => {
     const el = wrapRef.current;
     if (!el) return;
+    const lg = window.matchMedia(PIN_QUERY);
     let raf = 0;
     const read = () => {
       raf = 0;
-      const r = el.getBoundingClientRect();
-      // Sticky travel measured from the pinned panel (100svh − header), not window.innerHeight: on phones
-      // innerHeight changes as the URL bar hides/shows mid-scroll, which made the assembly jump.
-      const pinned = (stickyRef.current?.offsetHeight ?? window.innerHeight) + 64;
-      const span = r.height - pinned;
-      progressRef.current = span > 0 ? Math.max(0, Math.min(1, -r.top / (span * 0.85))) : 0;
+      if (lg.matches) {
+        // Desktop with room for the copy: the panel is pinned; progress = share of the sticky travel. Travel is measured from the
+        // pinned panel (100svh − header), not window.innerHeight, which changes with browser chrome.
+        const r = el.getBoundingClientRect();
+        const span = r.height - ((stickyRef.current?.offsetHeight ?? window.innerHeight) + 64);
+        progressRef.current = span > 0 ? Math.max(0, Math.min(1, -r.top / (span * 0.85))) : 0;
+        return;
+      }
+      // Phones, tablets and short desktop windows: nothing is pinned. The stage assembles as it travels up the screen with native
+      // scroll: 0 when its top enters at the bottom edge, 1 when its centre is just above the middle
+      // (a long scrub: ~1 screen of travel, so the assembly reads as a reveal, not a flicker).
+      const s = stageRef.current?.getBoundingClientRect();
+      if (!s) return;
+      const vh = document.documentElement.clientHeight; // layout viewport: stable while the URL bar moves
+      const start = vh, end = vh * 0.45 - s.height / 2;
+      progressRef.current = Math.max(0, Math.min(1, (start - s.top) / Math.max(1, start - end)));
     };
     const on = () => { if (!raf) raf = requestAnimationFrame(read); };
     read();
     window.addEventListener('scroll', on, { passive: true });
     window.addEventListener('resize', on);
-    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); cancelAnimationFrame(raf); };
+    lg.addEventListener('change', on);
+    // Fonts, language or the menu can move the stage without a scroll/resize event.
+    const ro = new ResizeObserver(on);
+    ro.observe(el);
+    return () => { window.removeEventListener('scroll', on); window.removeEventListener('resize', on); lg.removeEventListener('change', on); ro.disconnect(); cancelAnimationFrame(raf); };
   }, []);
 
   return (
-    <section ref={wrapRef} id="top" className="relative h-[190svh] md:h-[210vh]" aria-labelledby="hero-title">
-      <div ref={stickyRef} className="sticky top-16 h-[calc(100svh-4rem)] overflow-hidden">
+    <section ref={wrapRef} id="top" className="relative pin:h-[210vh]" aria-labelledby="hero-title">
+      <div ref={stickyRef} className="relative flex flex-col pin:sticky pin:top-16 pin:h-[calc(100svh-4rem)] pin:overflow-hidden">
         <div aria-hidden className="ul-grid absolute inset-0 opacity-60" />
-        <ConstellationField progressRef={progressRef} onStats={setStats} label={t.heroCanvasLabel} className="absolute inset-0 h-full w-full" />
-        {/* Keeps the copy legible over the lattice on narrow screens. */}
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-[68%] bg-gradient-to-b from-ul-bone via-ul-bone/85 to-transparent md:hidden" />
+        {/* Desktop: full panel behind the copy. Phones/tablets: its own block under the copy, edges faded into the page. */}
+        <div
+          ref={stageRef}
+          className="relative order-2 mt-4 h-[min(112vw,64vh)] w-full [mask-image:linear-gradient(to_bottom,transparent,#000_9%,#000_91%,transparent)] md:h-[min(80vw,62vh)] pin:absolute pin:inset-0 pin:order-none pin:mt-0 pin:h-auto pin:[mask-image:none]"
+        >
+          <ConstellationField progressRef={progressRef} onStats={setStats} label={t.heroCanvasLabel} safeRef={copyRef} className="absolute inset-0 h-full w-full" />
+        </div>
 
-        <div className="pointer-events-none relative mx-auto flex h-full max-w-[1360px] flex-col px-5 md:px-10">
+        <div className="pointer-events-none relative order-1 mx-auto w-full max-w-[1360px] px-5 md:px-10">
           <div className="flex items-center justify-between gap-4 pt-6 md:pt-10">
             <p className="ul-label flex items-center gap-3 text-ul-lead">
-              <span className="inline-block size-[7px] bg-ul-signal" aria-hidden />{t.heroKicker}
+              <span className="inline-block size-[7px] shrink-0 bg-ul-signal" aria-hidden />{t.heroKicker}
             </p>
-            <p className="ul-label hidden text-ul-lead sm:block">{t.heroPlace}</p>
+            <p className="ul-label hidden text-ul-lead lg:block">{t.heroPlace}</p>
           </div>
 
-          <div className="mt-[6vh] max-w-[46rem] md:mt-[9vh]">
+          <div ref={copyRef} className="mt-8 max-w-[46rem] md:mt-12 lg:mt-[9vh]">
             <h1 id="hero-title" className="ul-display text-[clamp(3.7rem,11.5vw,10.6rem)] text-ul-ink">
               <span className="block">{t.heroA}</span>
               <span className="ul-serif block font-normal tracking-[-0.03em]">
@@ -159,10 +180,12 @@ function Hero({ t }: { t: UlarionCopy }) {
             </div>
             <p className="ul-mono mt-5 text-[12.5px] text-ul-lead">{t.heroFine}</p>
           </div>
+        </div>
 
-          {/* HUD: live readout of the field. */}
-          <div className="mt-auto grid grid-cols-3 gap-4 border-t border-ul-ink/20 py-4 md:grid-cols-[1fr_auto_auto_auto] md:gap-10" aria-hidden>
-            <p className="ul-label hidden items-center gap-2 text-ul-lead md:flex">
+        {/* HUD: live readout of the field. Desktop: pinned to the bottom of the panel; phones: under the stage. */}
+        <div className="pointer-events-none relative order-3 mx-auto w-full max-w-[1360px] px-5 md:px-10 pin:absolute pin:inset-x-0 pin:bottom-0">
+          <div className="grid grid-cols-3 gap-4 border-t border-ul-ink/20 py-4 pin:grid-cols-[1fr_auto_auto_auto] pin:gap-10" aria-hidden>
+            <p className="ul-label hidden items-center gap-2 text-ul-lead pin:flex">
               <span className="ul-blink inline-block size-1.5 rounded-full bg-ul-signal" />{t.hudHint}
             </p>
             <p className="ul-label text-ul-lead">{t.hudNodes} <span className="ul-mono ml-1 text-[13px] text-ul-ink">{String(stats.nodes).padStart(3, '0')}</span></p>

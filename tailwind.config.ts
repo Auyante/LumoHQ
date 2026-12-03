@@ -16,6 +16,8 @@ const config: Config = {
       'xl': '1280px',
       '2xl': '1440px',
       '3xl': '1920px',
+      // Ularion hero: pinned constellation panel only where the copy fits beside it (see UlarionHome Hero).
+      'pin': { raw: '(min-width: 1024px) and (min-height: 700px)' },
     },
     extend: {
       colors: {
