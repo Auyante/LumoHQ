@@ -26,23 +26,19 @@ function build(locale: 'es' | 'en') {
     menu: es ? 'Menú' : 'Menu',
     close: es ? 'Cerrar' : 'Close',
 
-    heroKicker: es ? 'Conectamos negocios en todo Texas' : 'Connecting businesses across Texas',
-    heroPlace: es ? 'Desde Midland–Odessa, para todo Texas' : 'From Midland–Odessa, serving all of Texas',
+    heroKicker: es ? 'Estudio tecnológico · Todo Texas' : 'Technology studio · All of Texas',
+    heroPlace: es ? 'De El Paso a Houston · De Amarillo a McAllen' : 'El Paso to Houston · Amarillo to McAllen',
     heroA: es ? 'Tu negocio,' : 'Your business,',
     heroB: es ? 'conectado' : 'connected',
     heroLede: es
-      ? 'Cada negocio es un punto en el mapa. Unimos el tuyo con quien te busca: perfil de Google completo, página en inglés y español, y botones para que te llamen, te escriban o reserven. Listo en 5 días hábiles.'
-      : 'Every business is a point on the map. We connect yours to the people looking for it: a complete Google profile, a page in English and Spanish, and buttons so customers call, text or book you. Ready in 5 business days.',
+      ? 'Construimos la presencia digital de negocios en todo Texas. Unimos el tuyo con quien te busca: perfil de Google completo, página en inglés y español, y botones para que te llamen, te escriban o reserven. Listo en 5 días hábiles.'
+      : 'We build the digital presence of businesses across Texas. We connect yours to the people looking for it: a complete Google profile, a page in English and Spanish, and buttons so customers call, text or book you. Ready in 5 business days.',
     heroCta: es ? 'Pide tu diagnóstico gratis' : 'Get your free review',
     heroSecondary: es ? 'Ver precios' : 'See pricing',
     heroFine: base.heroFine,
-    hudNodes: es ? 'Nodos' : 'Nodes',
-    hudLinks: es ? 'Enlaces' : 'Links',
-    hudAssembly: es ? 'Ensamble' : 'Assembly',
-    hudHint: es ? 'Mueve el cursor: tú también eres un punto' : 'Move your cursor: you are a point too',
-    heroCanvasLabel: es
-      ? 'Una nube de puntos unidos por líneas que, al bajar, se ordena y forma el símbolo de Ularion.'
-      : 'A cloud of points joined by lines that, as you scroll, falls into order and forms the Ularion mark.',
+    signetLabel: es ? 'El símbolo de Ularion en metal: una U con tres nodos y un nodo bermellón suelto. Gira solo; arrástralo para girarlo.' : 'The Ularion mark in metal: a U with three nodes and a loose vermilion node. It turns on its own; drag to turn it.',
+    signetFinishes: es ? { black: 'Negro', polished: 'Cromo' } : { black: 'Black', polished: 'Chrome' },
+    signetHint: es ? 'Arrastra para girar' : 'Drag to turn',
 
     svcLabel: es ? '01 · Servicio' : '01 · Service',
     svcTitleA: es ? 'Cuatro conexiones' : 'Four connections',
@@ -86,7 +82,7 @@ function build(locale: 'es' | 'en') {
     sentTitle: es ? 'Recibido. Ya estás en el mapa.' : 'Received. You’re on the map.',
 
     footTag: es ? 'Negocios de todo Texas, conectados.' : 'Texas businesses, connected.',
-    footCopy: es ? '© 2026 Ularion · Midland–Odessa, Texas' : '© 2026 Ularion · Midland–Odessa, Texas',
+    footCopy: '© 2026 Ularion · Texas',
     footTop: es ? 'Volver arriba' : 'Back to top',
     footLinksTitle: es ? 'Ejemplos y herramientas' : 'Examples and tools',
     footSectionsTitle: es ? 'Secciones' : 'Sections',

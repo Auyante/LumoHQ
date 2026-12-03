@@ -10,7 +10,7 @@ import { TopProgressBar } from '@/components/layout/TopProgressBar';
 export const metadata: Metadata = {
   title: 'Ularion — Negocios conectados en todo Texas',
   description:
-    'Perfil de Google completo, página en inglés y español y contacto de un toque para negocios en todo Texas, desde Midland–Odessa. Listo en 5 días hábiles.',
+    'Perfil de Google completo, página en inglés y español y contacto de un toque para negocios en todo Texas. Listo en 5 días hábiles.',
   metadataBase: new URL('https://lumohp.com'),
   manifest: '/site.webmanifest',
   icons: {
