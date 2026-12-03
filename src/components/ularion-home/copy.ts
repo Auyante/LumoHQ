@@ -35,7 +35,7 @@ function build(locale: 'es' | 'en') {
       : 'We build the digital presence of businesses across Texas. We connect yours to the people looking for it: a complete Google profile, a page in English and Spanish, and buttons so customers call, text or book you. Ready in 5 business days.',
     heroCta: es ? 'Pide tu diagnóstico gratis' : 'Get your free review',
     heroSecondary: es ? 'Ver precios' : 'See pricing',
-    heroFine: base.heroFine,
+    heroFine: es ? 'Te buscan. Que te encuentren.' : 'They’re searching. Be found.',
     signetLabel: es ? 'El símbolo de Ularion en metal: una U con tres nodos y un nodo bermellón suelto. Gira solo; arrástralo para girarlo.' : 'The Ularion mark in metal: a U with three nodes and a loose vermilion node. It turns on its own; drag to turn it.',
     signetFinishes: es ? { black: 'Negro', polished: 'Cromo' } : { black: 'Black', polished: 'Chrome' },
     signetHint: es ? 'Arrastra para girar' : 'Drag to turn',
