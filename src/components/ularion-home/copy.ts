@@ -26,8 +26,8 @@ function build(locale: 'es' | 'en') {
     menu: es ? 'Menú' : 'Menu',
     close: es ? 'Cerrar' : 'Close',
 
-    heroKicker: es ? 'Presencia digital para negocios locales' : 'Digital presence for local businesses',
-    heroPlace: 'Midland–Odessa, TX',
+    heroKicker: es ? 'Conectamos negocios en todo Texas' : 'Connecting businesses across Texas',
+    heroPlace: es ? 'Desde Midland–Odessa, para todo Texas' : 'From Midland–Odessa, serving all of Texas',
     heroA: es ? 'Tu negocio,' : 'Your business,',
     heroB: es ? 'conectado' : 'connected',
     heroLede: es
@@ -85,7 +85,7 @@ function build(locale: 'es' | 'en') {
     formSubmit: es ? 'Mandar solicitud' : 'Send request',
     sentTitle: es ? 'Recibido. Ya estás en el mapa.' : 'Received. You’re on the map.',
 
-    footTag: es ? 'Negocios locales, conectados.' : 'Local businesses, connected.',
+    footTag: es ? 'Negocios de todo Texas, conectados.' : 'Texas businesses, connected.',
     footCopy: es ? '© 2026 Ularion · Midland–Odessa, Texas' : '© 2026 Ularion · Midland–Odessa, Texas',
     footTop: es ? 'Volver arriba' : 'Back to top',
     footLinksTitle: es ? 'Ejemplos y herramientas' : 'Examples and tools',
