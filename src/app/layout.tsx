@@ -8,9 +8,9 @@ import { Footer } from '@/components/layout/Footer';
 import { TopProgressBar } from '@/components/layout/TopProgressBar';
 
 export const metadata: Metadata = {
-  title: 'Ularion — Negocios locales, conectados | Midland–Odessa, Texas',
+  title: 'Ularion — Negocios conectados en todo Texas',
   description:
-    'Perfil de Google completo, página en inglés y español y contacto de un toque para negocios locales en Midland–Odessa, TX. Listo en 5 días hábiles.',
+    'Perfil de Google completo, página en inglés y español y contacto de un toque para negocios en todo Texas. Listo en 5 días hábiles.',
   metadataBase: new URL('https://ularion.com'),
   manifest: '/site.webmanifest',
   icons: {
@@ -26,9 +26,9 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: 'Ularion — Negocios locales, conectados',
+    title: 'Ularion — Negocios conectados en todo Texas',
     description:
-      'Perfil de Google completo, página bilingüe y contacto de un toque para negocios locales en Midland–Odessa, TX.',
+      'Perfil de Google completo, página bilingüe y contacto de un toque para negocios en todo Texas.',
     url: 'https://ularion.com',
     siteName: 'Ularion',
     images: [
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
         url: '/images/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Ularion — Negocios locales, conectados',
+        alt: 'Ularion — Negocios conectados en todo Texas',
       },
     ],
     locale: 'es_US',
@@ -44,9 +44,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Ularion — Negocios locales, conectados',
+    title: 'Ularion — Negocios conectados en todo Texas',
     description:
-      'Perfil de Google completo, página bilingüe y contacto de un toque para negocios locales.',
+      'Perfil de Google completo, página bilingüe y contacto de un toque para negocios en todo Texas.',
     images: ['/images/og-image.png'],
   },
 };
