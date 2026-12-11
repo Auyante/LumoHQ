@@ -4,69 +4,126 @@ import { honeypotTripped } from '@/lib/security/guard';
 import { z } from 'zod';
 import { crmStore } from '@/lib/crm-store';
 import { SIGNAL_KEYS } from '@/lib/crm-engine';
+import { sendDiagnosisEmail } from '@/lib/mailer';
 import type { ProspectItem } from '@/lib/crm';
 
-// Zod Schema with strict input validation
+const sanitize = (str: string) => str.replace(/[<>]/g, '').trim();
+
+const MIN_FILL_MS = 2500;
+const RATE_WINDOW_MS = 15 * 60 * 1000;
+const RATE_MAX_REQUESTS = 5;
+
+// Zod Schema with strict input validation and anti-XSS sanitization
 const diagnosisSchema = z.object({
   ownerName: z
     .string()
-    .min(2, 'El nombre debe tener al menos 2 caracteres')
+    .min(2, 'El nombre de contacto debe tener al menos 2 caracteres')
     .max(80, 'Nombre demasiado largo')
-    .transform((str) => str.replace(/[<>]/g, '').trim()), // basic XSS sanitize
+    .transform(sanitize),
+  email: z
+    .string()
+    .trim()
+    .email('Correo electrónico no válido')
+    .max(120, 'Correo demasiado largo')
+    .transform(sanitize),
   businessName: z
     .string()
-    .min(2, 'El nombre del negocio es obligatorio')
+    .min(2, 'El nombre de la empresa o proyecto es obligatorio')
     .max(100, 'Nombre demasiado largo')
-    .transform((str) => str.replace(/[<>]/g, '').trim()),
+    .transform(sanitize),
+  websiteOrProfile: z
+    .string()
+    .max(200, 'Enlace demasiado largo')
+    .optional()
+    .default('')
+    .transform(sanitize),
   phone: z
     .string()
-    .min(10, 'El teléfono debe tener al menos 10 dígitos')
     .max(20, 'Teléfono inválido')
-    .regex(/^[+0-9\s().-]+$/, 'Formato de teléfono no válido'),
-  preferredChannel: z.enum(['whatsapp', 'sms', 'call']),
-  sourceOfCustomers: z.string().trim().min(2, 'Selecciona una opción').max(200),
-  currentContactMethod: z.string().trim().min(2, 'Selecciona una opción').max(200),
+    .optional()
+    .default('')
+    .transform(sanitize)
+    .refine((v) => v === '' || (v.replace(/\D/g, '').length >= 10 && /^[+0-9\s().-]+$/.test(v)), {
+      message: 'Formato de teléfono no válido',
+    }),
+  preferredChannel: z.enum(['email', 'whatsapp', 'sms', 'call']).default('email'),
+  needs: z
+    .string()
+    .min(10, 'Cuéntanos brevemente qué necesitas (mínimo 10 caracteres)')
+    .max(1000, 'Descripción demasiado larga')
+    .transform(sanitize),
+  formStartedAt: z.number().finite().optional(),
   tcpaConsent: z.literal(true, {
-    errorMap: () => ({ message: 'Debes aceptar el consentimiento TCPA' }),
+    errorMap: () => ({ message: 'Debes aceptar el consentimiento de contacto' }),
   }),
 });
 
-// Simple in-memory rate limiter per IP
+// In-memory rate limiter per IP (max 5 requests per 15 minutes per IP)
 const rateLimitMap = new Map<string, { count: number; expiresAt: number }>();
+
+function pruneRateLimitMap(now: number) {
+  if (rateLimitMap.size < 500) return;
+  for (const [k, v] of rateLimitMap.entries()) {
+    if (now >= v.expiresAt) rateLimitMap.delete(k);
+  }
+}
 
 export async function POST(request: NextRequest) {
   try {
-    // 1. IP extraction & Rate Limiting (max 5 requests per 10 minutes per IP)
+    // 1. IP extraction & Rate Limiting (max 5 requests per 15 minutes per IP)
     const ip = getClientIp(request.headers);
     const now = Date.now();
-    const clientRate = rateLimitMap.get(ip);
+    pruneRateLimitMap(now);
 
+    const clientRate = rateLimitMap.get(ip);
     if (clientRate) {
       if (now < clientRate.expiresAt) {
-        if (clientRate.count >= 5) {
+        if (clientRate.count >= RATE_MAX_REQUESTS) {
+          const retryAfter = Math.max(1, Math.ceil((clientRate.expiresAt - now) / 1000));
           return NextResponse.json(
-            { error: 'Demasiadas solicitudes. Por favor espera unos minutos antes de intentar de nuevo.' },
-            { status: 429 }
+            {
+              error:
+                'Demasiadas solicitudes desde esta dirección IP. Por favor espera unos minutos antes de intentar de nuevo.',
+            },
+            {
+              status: 429,
+              headers: { 'Retry-After': String(retryAfter) },
+            }
           );
         }
         clientRate.count++;
       } else {
-        rateLimitMap.set(ip, { count: 1, expiresAt: now + 10 * 60 * 1000 });
+        rateLimitMap.set(ip, { count: 1, expiresAt: now + RATE_WINDOW_MS });
       }
     } else {
-      rateLimitMap.set(ip, { count: 1, expiresAt: now + 10 * 60 * 1000 });
+      rateLimitMap.set(ip, { count: 1, expiresAt: now + RATE_WINDOW_MS });
     }
 
-    // 2. Parse & validate body
+    // 2. Parse & check antispam traps
     const json = await request.json();
 
-    // Honeypot: the hidden "website" field is invisible to people. If it is filled, a bot sent this:
-    // the IP is blocked and the bot gets a fake success, so it learns nothing. Nothing is stored.
+    // Honeypot: the hidden "website" field is invisible to people. If filled, block IP and fake success.
     const trap = honeypotTripped(request, json, 'diagnosis');
     if (trap) return trap;
 
-    const result = diagnosisSchema.safeParse(json);
+    // Minimum fill-time check to block instant automated bot submissions
+    if (typeof json?.formStartedAt === 'number') {
+      const elapsed = now - json.formStartedAt;
+      if (elapsed < MIN_FILL_MS || elapsed < 0 || json.formStartedAt > now + 60_000) {
+        return NextResponse.json(
+          { error: 'Por favor tómate un momento para revisar tus datos antes de enviar.' },
+          { status: 400 }
+        );
+      }
+    } else {
+      return NextResponse.json(
+        { error: 'Solicitud incompleta. Recarga la página e inténtalo de nuevo.' },
+        { status: 400 }
+      );
+    }
 
+    // 3. Validate & sanitize payload
+    const result = diagnosisSchema.safeParse(json);
     if (!result.success) {
       return NextResponse.json(
         { error: 'Datos no válidos', details: result.error.flatten().fieldErrors },
@@ -76,21 +133,35 @@ export async function POST(request: NextRequest) {
 
     const data = result.data;
 
-    // Into the CRM as a web lead. Same phone already there: add a note instead of a second copy.
-    // An opted-out business stays opted out; the team sees the new request and decides.
-    const channel: Record<typeof data.preferredChannel, string> = { whatsapp: 'WhatsApp', sms: 'texto (SMS)', call: 'llamada' };
-    const note = `[${new Date().toLocaleDateString('es-US')}] Pidió diagnóstico en la página web. Prefiere ${channel[data.preferredChannel]}. `
-      + `Clientes nuevos hoy: ${data.sourceOfCustomers}. Lo contactan por: ${data.currentContactMethod}. `
-      + `Consentimiento TCPA marcado: ${new Date().toISOString()}.`;
-    const existing = crmStore.findByPhone(data.phone);
+    // 4. Register lead in CRM
+    const channelLabel: Record<typeof data.preferredChannel, string> = {
+      email: 'Correo electrónico',
+      whatsapp: 'WhatsApp',
+      sms: 'Texto (SMS)',
+      call: 'Llamada',
+    };
+
+    const note =
+      `[${new Date().toLocaleDateString('es-US')}] Solicitud de diagnóstico web (${channelLabel[data.preferredChannel]}). ` +
+      `Correo: ${data.email}. Sitio/Google: ${data.websiteOrProfile || 'No proporcionado'}. ` +
+      `Necesidad: ${data.needs}. Consentimiento marcado: ${new Date().toISOString()}.`;
+
+    const existing = data.phone ? crmStore.findByPhone(data.phone) : undefined;
     if (existing) {
-      crmStore.addNote(existing.id, existing.optedOut ? `${note} OJO: este negocio había pedido no ser contactado.` : note);
+      crmStore.addNote(
+        existing.id,
+        existing.optedOut ? `${note} OJO: este negocio había pedido no ser contactado.` : note
+      );
     } else {
       crmStore.create({
         businessName: data.businessName,
         ownerName: data.ownerName,
-        phone: data.phone,
-        city: 'Midland', // the form does not ask; the team corrects it after the first contact
+        email: data.email,
+        phone: data.phone || 'Pendiente',
+        city: 'Texas',
+        websiteOrProfile: data.websiteOrProfile || undefined,
+        googleMapsUrl: data.websiteOrProfile?.startsWith('http') ? data.websiteOrProfile : undefined,
+        needs: data.needs,
         category: 'Servicios Locales',
         source: 'WEB',
         batchNumber: 1,
@@ -98,18 +169,42 @@ export async function POST(request: NextRequest) {
         signals: Object.fromEntries(SIGNAL_KEYS.map((k) => [k, false])) as ProspectItem['signals'],
         followUpCount: 0,
         contactNotes: [note],
-        preferredChannel: data.preferredChannel === 'whatsapp' ? 'WhatsApp' : data.preferredChannel === 'call' ? 'Llamada' : undefined,
-        questionSource: data.sourceOfCustomers,
+        preferredChannel:
+          data.preferredChannel === 'whatsapp'
+            ? 'WhatsApp'
+            : data.preferredChannel === 'call'
+              ? 'Llamada'
+              : 'Email',
+        questionSource: data.websiteOrProfile || 'Web directa',
       });
     }
-    console.log('[LUMO HP] Diagnóstico solicitado por la web:', data.businessName, existing ? '(ya estaba en el CRM)' : '(nuevo en el CRM)');
+
+    // 5. Deliver notification email to contact@ularion.com
+    const mailResult = await sendDiagnosisEmail({
+      ownerName: data.ownerName,
+      email: data.email,
+      businessName: data.businessName,
+      websiteOrProfile: data.websiteOrProfile,
+      phone: data.phone,
+      preferredChannel: channelLabel[data.preferredChannel],
+      needs: data.needs,
+      ip,
+    });
+
+    console.log(
+      '[ULARION] Diagnóstico web registrado:',
+      data.businessName,
+      '| mail:',
+      mailResult.provider,
+      mailResult.sent ? 'sent' : 'logged'
+    );
 
     return NextResponse.json({
       success: true,
-      message: 'Diagnóstico registrado con éxito. Se entregará en 24h hábiles.',
+      message: 'Solicitud recibida con éxito. Te responderemos en menos de 24 horas hábiles.',
       lead: {
         businessName: data.businessName,
-        phone: data.phone,
+        email: data.email,
       },
     });
   } catch (error) {
@@ -120,4 +215,3 @@ export async function POST(request: NextRequest) {
     );
   }
 }
-

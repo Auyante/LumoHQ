@@ -22,8 +22,8 @@ const es = {
   exNote: 'Ejemplo · negocio ficticio',
   exCta: 'Ver la página completa',
   examples: [
-    { slug: 'casa-brasa', name: 'Casa Brasa', trade: 'Barbería', accent: '#A8742F', href: '/ejemplos/casa-brasa.html', image: '/ejemplos/casa-brasa.jpg', alt: 'Primera pantalla de la página de ejemplo de Casa Brasa, una barbería', blurb: 'Una barbería de autor: servicios con precio, el equipo, galería de trabajos y reservas en línea.', tags: ['Reservas', 'Galería', 'ES / EN'] },
-    { slug: 'kelvin', name: 'Kelvin', trade: 'Electricidad y aire acondicionado', accent: '#1A4DF5', href: '/ejemplos/kelvin.html', image: '/ejemplos/kelvin.jpg', alt: 'Primera pantalla de la página de ejemplo de Kelvin, electricistas y técnicos de aire acondicionado', blurb: 'Electricistas y técnicos de aire: servicios explicados con diagramas interactivos y presupuesto en 3 pasos.', tags: ['Presupuesto', 'Emergencias', 'ES / EN'] },
+    { slug: 'casa-brasa', name: 'Casa Brasa', trade: 'Barbería', accent: '#A8742F', href: '/ejemplos/casa-brasa.html', image: '/ejemplos/casa-brasa.webp', alt: 'Primera pantalla de la página de ejemplo de Casa Brasa, una barbería', blurb: 'Una barbería de autor: servicios con precio, el equipo, galería de trabajos y reservas en línea.', tags: ['Reservas', 'Galería', 'ES / EN'] },
+    { slug: 'kelvin', name: 'Kelvin', trade: 'Electricidad y aire acondicionado', accent: '#1A4DF5', href: '/ejemplos/kelvin.html', image: '/ejemplos/kelvin.webp', alt: 'Primera pantalla de la página de ejemplo de Kelvin, electricistas y técnicos de aire acondicionado', blurb: 'Electricistas y técnicos de aire: servicios explicados con diagramas interactivos y presupuesto en 3 pasos.', tags: ['Presupuesto', 'Emergencias', 'ES / EN'] },
   ],
   footHeading: '¿Prendemos tu negocio?',
   footMarquee: ['Perfil de Google completo', 'Página bilingüe', 'Llamar, texto y reservar', 'Reseñas reales', 'Listo en 5 días'],
@@ -176,8 +176,8 @@ const en: Copy = {
   exNote: 'Example · fictional business',
   exCta: 'See the full page',
   examples: [
-    { slug: 'casa-brasa', name: 'Casa Brasa', trade: 'Barber shop', accent: '#A8742F', href: '/ejemplos/casa-brasa.html', image: '/ejemplos/casa-brasa.jpg', alt: 'First screen of the Casa Brasa example page, a barber shop', blurb: 'A signature barber shop: priced services, the team, a work gallery and online booking.', tags: ['Booking', 'Gallery', 'EN / ES'] },
-    { slug: 'kelvin', name: 'Kelvin', trade: 'Electrical and HVAC', accent: '#1A4DF5', href: '/ejemplos/kelvin.html', image: '/ejemplos/kelvin.jpg', alt: 'First screen of the Kelvin example page, electricians and HVAC technicians', blurb: 'Electricians and AC technicians: services explained with interactive diagrams and a 3-step quote.', tags: ['Quotes', 'Emergencies', 'EN / ES'] },
+    { slug: 'casa-brasa', name: 'Casa Brasa', trade: 'Barber shop', accent: '#A8742F', href: '/ejemplos/casa-brasa.html', image: '/ejemplos/casa-brasa.webp', alt: 'First screen of the Casa Brasa example page, a barber shop', blurb: 'A signature barber shop: priced services, the team, a work gallery and online booking.', tags: ['Booking', 'Gallery', 'EN / ES'] },
+    { slug: 'kelvin', name: 'Kelvin', trade: 'Electrical and HVAC', accent: '#1A4DF5', href: '/ejemplos/kelvin.html', image: '/ejemplos/kelvin.webp', alt: 'First screen of the Kelvin example page, electricians and HVAC technicians', blurb: 'Electricians and AC technicians: services explained with interactive diagrams and a 3-step quote.', tags: ['Quotes', 'Emergencies', 'EN / ES'] },
   ],
   footHeading: 'Ready to switch your business on?',
   footMarquee: ['Complete Google profile', 'Bilingual page', 'Call, text and book', 'Real reviews', 'Ready in 5 days'],

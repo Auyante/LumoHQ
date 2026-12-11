@@ -7,12 +7,12 @@ const productionHeaders = [
     key: 'Content-Security-Policy',
     value: [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline'",
+      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https:",
       "font-src 'self' data:",
-      "connect-src 'self' https://api.stripe.com",
-      "frame-src 'self' https://js.stripe.com https://hooks.stripe.com https://maps.google.com https://www.google.com",
+      "connect-src 'self' https://api.stripe.com https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com",
+      "frame-src 'self' https://js.stripe.com https://hooks.stripe.com https://maps.google.com https://www.google.com https://www.googletagmanager.com",
       "worker-src 'self' blob:",
       "object-src 'none'",
       "base-uri 'self'",
@@ -66,6 +66,18 @@ const nextConfig = {
   poweredByHeader: false,
   devIndicators: false,
   allowedDevOrigins: ['192.168.1.108', '192.168.0.193', 'localhost', '127.0.0.1'],
+  images: {
+    formats: ['image/avif', 'image/webp'],
+  },
+  async redirects() {
+    return [
+      {
+        source: '/demo',
+        destination: '/demos',
+        permanent: true,
+      },
+    ];
+  },
   async headers() {
     return [
       {

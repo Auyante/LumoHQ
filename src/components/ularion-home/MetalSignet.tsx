@@ -86,13 +86,29 @@ export function MetalSignet({
         console.warn('MetalSignet: could not build the mark', err);
       }
     };
+    let timerId: number | undefined;
+    let idleId: number | undefined;
+    const scheduleStart = () => {
+      if (typeof window.requestIdleCallback === 'function') {
+        idleId = window.requestIdleCallback(() => { void start(); }, { timeout: 600 });
+      } else {
+        timerId = window.setTimeout(() => { void start(); }, 120);
+      }
+    };
     const near = new IntersectionObserver((entries) => {
       if (!entries.some((e) => e.isIntersecting)) return;
       near.disconnect();
-      void start();
+      scheduleStart();
     }, { rootMargin: '400px 0px' });
     near.observe(box);
-    return () => { cancelled = true; near.disconnect(); sceneRef.current?.dispose(); sceneRef.current = null; };
+    return () => {
+      cancelled = true;
+      near.disconnect();
+      if (idleId !== undefined && typeof window.cancelIdleCallback === 'function') window.cancelIdleCallback(idleId);
+      if (timerId !== undefined) window.clearTimeout(timerId);
+      sceneRef.current?.dispose();
+      sceneRef.current = null;
+    };
   }, []);
 
   return (

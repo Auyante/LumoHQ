@@ -17,9 +17,11 @@ export function Footer() {
   const { locale, setLocale, t } = useI18n();
   const pathname = usePathname();
 
-  // The landing draws its own footer.
-  // Admin and demo pages draw their own bars.
-  if (pathname === '/' || ['/diagnostico', '/admin', '/demo'].some((p) => pathname.startsWith(p))) return null;
+  // Legacy footer applies only to secondary portals/tools. Landing, /demos, and 404 render UlarionFooter.
+  const showLegacyChrome = ['/checkout', '/portal', '/herramientas', '/talonario', '/login', '/propuesta'].some((p) =>
+    pathname.startsWith(p)
+  );
+  if (!showLegacyChrome) return null;
 
   return (
     <footer className="bg-lumo-noche text-white pt-16 pb-28 md:pb-16 border-t border-lumo-pizarra/30">
@@ -70,7 +72,12 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="#paquetes" className="hover:text-lumo-ambar transition-colors">
+                <Link href="/demos" className="hover:text-lumo-ambar transition-colors">
+                  {t.nav.demos}
+                </Link>
+              </li>
+              <li>
+                <Link href="/#precio" className="hover:text-lumo-ambar transition-colors">
                   {t.nav.packages}
                 </Link>
               </li>

@@ -50,9 +50,11 @@ export function ReviewQrCard({
         <div className="md:col-span-5 flex flex-col items-center justify-center p-4 rounded-2xl bg-lumo-arena/60 border border-lumo-niebla text-center">
           <div className="relative w-48 h-48 rounded-2xl overflow-hidden shadow-md border-2 border-lumo-noche bg-white mb-3">
             <Image
-              src="/images/sticker_resenas_1200x1200.png"
+              src="/images/sticker_resenas_1200x1200.webp"
               alt="Sticker QR Reseñas Google"
               fill
+              loading="lazy"
+              decoding="async"
               className="object-cover"
               sizes="(max-width: 768px) 192px, 240px"
             />

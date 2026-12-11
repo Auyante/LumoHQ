@@ -681,9 +681,11 @@ function PortalContent() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
               <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 text-center space-y-3">
                 <Image
-                  src="/images/sticker_resenas_1200x1200.png"
+                  src="/images/sticker_resenas_1200x1200.webp"
                   width={192}
                   height={192}
+                  loading="lazy"
+                  decoding="async"
                   alt="Plantilla de sticker para reseñas con espacio para el código QR del negocio"
                   className="w-48 h-48 mx-auto rounded-xl shadow-md object-contain bg-white p-2"
                 />

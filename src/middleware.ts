@@ -132,12 +132,12 @@ export async function middleware(request: NextRequest) {
     // Strict Production Content-Security-Policy (without unsafe-eval)
     const prodCsp = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline'",
+      "script-src 'self' 'unsafe-inline' https://www.googletagmanager.com",
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https:",
       "font-src 'self' data:",
-      "connect-src 'self' https://api.stripe.com",
-      "frame-src 'self' https://js.stripe.com https://hooks.stripe.com https://maps.google.com https://www.google.com",
+      "connect-src 'self' https://api.stripe.com https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com",
+      "frame-src 'self' https://js.stripe.com https://hooks.stripe.com https://maps.google.com https://www.google.com https://www.googletagmanager.com",
       "worker-src 'self' blob:",
       "object-src 'none'",
       "base-uri 'self'",
@@ -152,12 +152,12 @@ export async function middleware(request: NextRequest) {
     // and omits upgrade-insecure-requests and HSTS to prevent ERR_SSL_PROTOCOL_ERROR on local HTTP connections
     const devCsp = [
       "default-src 'self'",
-      "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+      "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com",
       "style-src 'self' 'unsafe-inline'",
       "img-src 'self' data: blob: https:",
       "font-src 'self' data:",
-      "connect-src 'self' https://api.stripe.com ws: wss:",
-      "frame-src 'self' https://js.stripe.com https://hooks.stripe.com https://maps.google.com https://www.google.com",
+      "connect-src 'self' https://api.stripe.com https://www.googletagmanager.com https://www.google-analytics.com https://region1.google-analytics.com ws: wss:",
+      "frame-src 'self' https://js.stripe.com https://hooks.stripe.com https://maps.google.com https://www.google.com https://www.googletagmanager.com",
       "worker-src 'self' blob:",
       "object-src 'none'",
       "base-uri 'self'",

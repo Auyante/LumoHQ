@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from 'next';
-import '@/styles/globals.css';
 import './globals.css';
 import '@/styles/ularion.css';
 import { I18nProvider } from '@/lib/i18n';
@@ -8,10 +7,13 @@ import { Footer } from '@/components/layout/Footer';
 import { TopProgressBar } from '@/components/layout/TopProgressBar';
 
 export const metadata: Metadata = {
-  title: 'Ularion — Negocios conectados en todo Texas',
+  title: 'Ularion — Webs Bilingües y Presencia en Google | Texas',
   description:
-    'Perfil de Google completo, página en inglés y español y contacto de un toque para negocios en todo Texas. Listo en 5 días hábiles.',
+    'Creamos tu web bilingüe, optimizamos tu perfil de Google y conectamos llamadas, WhatsApp y reservas para negocios en Texas. Listo en 5 días hábiles.',
   metadataBase: new URL('https://ularion.com'),
+  alternates: {
+    canonical: '/',
+  },
   manifest: '/site.webmanifest',
   icons: {
     icon: [
@@ -65,6 +67,17 @@ export default function RootLayout({
 }) {
   return (
     <html lang="es" className="scroll-smooth">
+      <head>
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PCW6578H" />
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `window.dataLayer = window.dataLayer || [];\nfunction gtag(){dataLayer.push(arguments);}\ngtag('js', new Date());`,
+          }}
+        />
+        <link rel="preload" href="/fonts/anybody-latin-standard.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/petrona-latin-wght-italic.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+        <link rel="preload" href="/fonts/jetbrains-mono-latin-400-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
       <body className="min-h-screen bg-white text-lumo-noche antialiased selection:bg-lumo-ambar/30 selection:text-lumo-noche">
         <I18nProvider>
           <TopProgressBar />

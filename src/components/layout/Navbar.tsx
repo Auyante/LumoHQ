@@ -23,9 +23,11 @@ export function Navbar() {
     setLocale(locale === 'es' ? 'en' : 'es');
   };
 
-  // The landing draws its own desk header.
-  // Admin and demo pages draw their own bars.
-  if (pathname === '/' || ['/diagnostico', '/admin', '/demo'].some((p) => pathname.startsWith(p))) return null;
+  // Legacy chrome applies only to secondary portals/tools. Landing, /demos, and 404 render UlarionHeader/UlarionFooter.
+  const showLegacyChrome = ['/checkout', '/portal', '/herramientas', '/talonario', '/login', '/propuesta'].some((p) =>
+    pathname.startsWith(p)
+  );
+  if (!showLegacyChrome) return null;
 
   return (
     <header className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-lumo-niebla shadow-xs">
@@ -40,7 +42,7 @@ export function Navbar() {
           <nav className="hidden md:flex items-center space-x-6 text-sm font-medium text-lumo-pizarra">
             <div className="relative group py-2">
               <Link
-                href="#demos"
+                href="/demos"
                 className="hover:text-lumo-noche transition-colors flex items-center gap-1 focus:outline-hidden focus:ring-2 focus:ring-lumo-ambar rounded-md"
               >
                 <span>{t.nav.demos}</span>
@@ -70,19 +72,19 @@ export function Navbar() {
               </div>
             </div>
             <Link
-              href="#paquetes"
+              href="/#precio"
               className="hover:text-lumo-noche transition-colors py-2 focus:outline-hidden focus:ring-2 focus:ring-lumo-ambar rounded-md"
             >
               {t.nav.packages}
             </Link>
             <Link
-              href="#diagnostico"
+              href="/#contacto"
               className="hover:text-lumo-noche transition-colors py-2 focus:outline-hidden focus:ring-2 focus:ring-lumo-ambar rounded-md"
             >
               {t.nav.diagnosis}
             </Link>
             <Link
-              href="#faq"
+              href="/#preguntas"
               className="hover:text-lumo-noche transition-colors py-2 focus:outline-hidden focus:ring-2 focus:ring-lumo-ambar rounded-md"
             >
               {t.nav.faq}
@@ -101,7 +103,7 @@ export function Navbar() {
             </button>
 
             <Link
-              href="#diagnostico"
+              href="/#contacto"
               className="min-h-touch flex items-center justify-center px-5 py-2.5 rounded-full bg-lumo-ambar hover:bg-[#e09129] active:bg-[#c97e1e] text-lumo-noche font-bold text-sm shadow-sm hover:shadow-md transition-all focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-lumo-ambar"
             >
               {t.nav.requestDiagnosis}
@@ -163,21 +165,21 @@ export function Navbar() {
             </Link>
           </div>
           <Link
-            href="#paquetes"
+            href="/#precio"
             onClick={() => setMobileMenuOpen(false)}
             className="min-h-touch flex items-center text-base font-semibold text-lumo-noche border-b border-lumo-niebla/50 py-2"
           >
             {t.nav.packages}
           </Link>
           <Link
-            href="#diagnostico"
+            href="/#contacto"
             onClick={() => setMobileMenuOpen(false)}
             className="min-h-touch flex items-center text-base font-semibold text-lumo-noche border-b border-lumo-niebla/50 py-2"
           >
             {t.nav.diagnosis}
           </Link>
           <Link
-            href="#faq"
+            href="/#preguntas"
             onClick={() => setMobileMenuOpen(false)}
             className="min-h-touch flex items-center text-base font-semibold text-lumo-noche border-b border-lumo-niebla/50 py-2"
           >
@@ -185,7 +187,7 @@ export function Navbar() {
           </Link>
           <div className="pt-2">
             <Link
-              href="#diagnostico"
+              href="/#contacto"
               onClick={() => setMobileMenuOpen(false)}
               className="min-h-touch w-full flex items-center justify-center py-3 px-4 rounded-xl bg-lumo-ambar active:bg-[#c97e1e] text-lumo-noche font-bold text-center shadow-md"
             >

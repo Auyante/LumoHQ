@@ -168,9 +168,11 @@ export default function ReviewKitGeneratorPage() {
 
             <div className="relative w-64 h-64 mx-auto rounded-2xl overflow-hidden shadow-lg border-2 border-lumo-noche bg-white">
               <Image
-                src="/images/sticker_resenas_1200x1200.png"
+                src="/images/sticker_resenas_1200x1200.webp"
                 alt="Sticker QR Imprimible"
                 fill
+                loading="lazy"
+                decoding="async"
                 className="object-cover"
                 sizes="(max-width: 768px) 256px, 320px"
               />

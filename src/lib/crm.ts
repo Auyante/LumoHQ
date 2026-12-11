@@ -8,10 +8,13 @@ export interface ProspectItem {
   batchNumber: number; // Lote 1 a 5 (30 negocios por lote)
   businessName: string;
   ownerName?: string;
+  email?: string;
   phone: string;
   address?: string;
   city: string; // Midland o Odessa, TX
   googleMapsUrl?: string;
+  websiteOrProfile?: string;
+  needs?: string;
   category: string;
   stage: 'LISTED' | 'CONTACTED' | 'DIAGNOSED' | 'MET' | 'CLOSED' | 'FOLLOW_UP';
   source: 'BARBARA' | 'LUIS' | 'REFERRAL' | 'WEB'; // WEB: came in through the diagnosis form on the site
@@ -33,7 +36,7 @@ export interface ProspectItem {
   followUpCount: number; // Estricto máximo 3 bajo TCPA
   contactNotes?: string[];
   lastContactedAt?: string;
-  preferredChannel?: 'WhatsApp' | 'Llamada' | 'Presencial';
+  preferredChannel?: 'Email' | 'WhatsApp' | 'Llamada' | 'Presencial';
   questionSource?: string;
   questionMissedCalls?: string;
   createdAt: string;

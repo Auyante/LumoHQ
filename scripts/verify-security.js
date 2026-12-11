@@ -112,7 +112,20 @@ async function login(email, password, ip = newIp(), ua = UA) {
   const wafIp = newIp();
   await call('/?x=<script>', { ip: wafIp });
   ok((await call('/', { ip: wafIp })).status === 403, 'Attacker IP stays blocked on the next clean request');
-  const legit = await call('/api/diagnosis', { method: 'POST', body: { ownerName: "Ana O'Brien", businessName: 'Tacos & Más · 3 o 4 cortes', phone: '4325550100', preferredChannel: 'whatsapp', sourceOfCustomers: 'De boca en boca', currentContactMethod: 'Me llaman', tcpaConsent: true } });
+  const legit = await call('/api/diagnosis', {
+    method: 'POST',
+    body: {
+      ownerName: "Ana O'Brien",
+      email: 'ana@tacosymas.example',
+      businessName: 'Tacos & Más · 3 o 4 cortes',
+      phone: '4325550100',
+      websiteOrProfile: '',
+      preferredChannel: 'whatsapp',
+      needs: 'Necesito página bilingüe y botón de reservas para mi negocio.',
+      formStartedAt: Date.now() - 5000,
+      tcpaConsent: true,
+    },
+  });
   ok(legit.status === 200, "Normal business text (O'Brien, &, ·) passes the WAF");
   const err = await call('/?q=<script>');
   ok(!/at\s+\w+\s*\(|node_modules|stack/i.test(err.text), 'Block response exposes no stack trace');

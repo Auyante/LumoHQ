@@ -7,7 +7,7 @@
  */
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import Image from 'next/image';
-import { ArrowRight, ArrowUpRight, MessageCircle, MessageSquareText, Phone, Plus } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Mail, MessageCircle, MessageSquareText, Phone, Plus } from 'lucide-react';
 import type { UlarionCopy } from './copy';
 
 type T = { t: UlarionCopy };
@@ -227,6 +227,8 @@ export function Cases({ t }: T) {
                       alt={ex.alt}
                       width={1440}
                       height={900}
+                      loading="lazy"
+                      decoding="async"
                       sizes="(min-width: 768px) 58vw, 100vw"
                       className="h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(.22,1,.36,1)] group-hover:scale-[1.03]"
                     />
@@ -249,6 +251,14 @@ export function Cases({ t }: T) {
               </a>
             </article>
           ))}
+        </div>
+
+        <div className="ul-reveal mt-16 flex flex-wrap items-center justify-between gap-6 border-t border-ul-graphite pt-10 md:mt-24" data-reveal>
+          <p className="max-w-lg text-[16px] leading-relaxed text-ul-ash">{t.casCatalogNote}</p>
+          <a href="/demos" className="ul-key ul-key-signal">
+            {t.casCatalogCta}
+            <ArrowRight className="size-4" aria-hidden />
+          </a>
         </div>
       </div>
     </section>
@@ -408,38 +418,174 @@ export function Faq({ t }: T) {
   );
 }
 
+/* --------------------------------------------------------- direct contact */
+
+export function ContactSection({ t }: T) {
+  const channels = [
+    {
+      num: '01',
+      label: t.contactEmailLabel,
+      value: 'contact@ularion.com',
+      note: t.contactEmailNote,
+      href: 'mailto:contact@ularion.com',
+      external: false,
+    },
+    {
+      num: '02',
+      label: t.contactIgLabel,
+      value: '@ularionservices',
+      note: t.contactIgNote,
+      href: 'https://www.instagram.com/ularionservices',
+      external: true,
+    },
+    {
+      num: '03',
+      label: t.contactTkLabel,
+      value: '@ularionservices',
+      note: t.contactTkNote,
+      href: 'https://www.tiktok.com/@ularionservices',
+      external: true,
+    },
+  ];
+
+  return (
+    <section id="contacto-directo" className="relative border-t border-ul-line bg-ul-paper py-20 md:py-28" aria-labelledby="contact-direct-title">
+      <div className="mx-auto max-w-[1360px] px-5 md:px-10">
+        <div className="ul-reveal grid gap-6 md:grid-cols-[1.15fr_1fr] md:items-end" data-reveal>
+          <div>
+            <SectionLabel>{t.contactLabel}</SectionLabel>
+            <Title id="contact-direct-title" a={t.contactTitleA} b={t.contactTitleB} className="mt-6" />
+          </div>
+          <p className="max-w-lg text-lg leading-relaxed text-ul-lead md:justify-self-end">{t.contactLede}</p>
+        </div>
+
+        <ul className="mt-14 grid border-t border-ul-ink md:grid-cols-3">
+          {channels.map((ch, idx) => (
+            <li
+              key={ch.num}
+              className={`border-b border-ul-line md:border-b-0 ${idx > 0 ? 'md:border-l md:border-ul-line' : ''}`}
+            >
+              <a
+                href={ch.href}
+                target={ch.external ? '_blank' : undefined}
+                rel={ch.external ? 'noopener noreferrer' : undefined}
+                className="group flex h-full flex-col justify-between gap-6 py-8 transition-colors hover:bg-ul-bone/70 md:px-7"
+              >
+                <div className="flex items-center justify-between gap-4">
+                  <span className="ul-mono text-xs text-ul-lead">{ch.num} · {ch.label.toUpperCase()}</span>
+                  <span aria-hidden className="grid size-9 place-items-center border border-ul-line transition-colors group-hover:border-ul-ink group-hover:bg-ul-ink group-hover:text-ul-bone">
+                    {ch.external ? <ArrowUpRight className="size-4" /> : <Mail className="size-4" />}
+                  </span>
+                </div>
+                <div>
+                  <p className="font-display text-[clamp(1.4rem,2.4vw,1.9rem)] font-semibold tracking-[-0.02em] text-ul-ink group-hover:text-ul-signal-ink">
+                    {ch.value}
+                  </p>
+                  <p className="mt-2 text-[15px] leading-relaxed text-ul-lead">{ch.note}</p>
+                </div>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 /* ------------------------------------------------------------- request form */
 
-type Channel = 'whatsapp' | 'sms' | 'call';
+type Channel = 'email' | 'whatsapp' | 'sms' | 'call';
 
-/** Same contract as before: POST /api/diagnosis with the same fields, honeypot and consent. */
 export function Request({ t }: T) {
-  // Selects keep the option INDEX, so switching language never leaves a stale ES/EN label in state;
-  // the localized text is resolved at submit time (the API still receives the same string fields).
-  const [f, setF] = useState({ ownerName: '', businessName: '', phone: '', preferredChannel: 'whatsapp' as Channel, sourceOfCustomers: '', currentContactMethod: '', tcpaConsent: false, website: '' });
-  // Errors are stored as copy keys and translated at render time.
-  type ErrKey = 'errName' | 'errBiz' | 'errPhone' | 'errQs' | 'errConsent' | 'errNet' | 'errRate' | 'errInvalid';
+  const [f, setF] = useState({
+    ownerName: '',
+    email: '',
+    businessName: '',
+    websiteOrProfile: '',
+    phone: '',
+    preferredChannel: 'email' as Channel,
+    needs: '',
+    tcpaConsent: false,
+    website: '',
+  });
+  const formStartedAtRef = useRef<number>(Date.now());
+
+  type ErrKey =
+    | 'errName'
+    | 'errEmail'
+    | 'errBiz'
+    | 'errPhone'
+    | 'errNeeds'
+    | 'errConsent'
+    | 'errNet'
+    | 'errRate'
+    | 'errInvalid';
   const [err, setErr] = useState<{ field?: string; key: ErrKey } | null>(null);
   const [state, setState] = useState<'idle' | 'sending' | 'sent'>('idle');
-  const set = <K extends keyof typeof f>(k: K, v: (typeof f)[K]) => { setF((p) => ({ ...p, [k]: v })); if (err?.field === k) setErr(null); };
-  const chLabel = { whatsapp: t.chWhatsapp, sms: t.chSms, call: t.chCall };
-  const chIcon = { whatsapp: MessageCircle, sms: MessageSquareText, call: Phone };
+
+  const set = <K extends keyof typeof f>(k: K, v: (typeof f)[K]) => {
+    setF((p) => ({ ...p, [k]: v }));
+    if (err?.field === k) setErr(null);
+  };
+
+  const chLabel: Record<Channel, string> = {
+    email: t.chEmail,
+    whatsapp: t.chWhatsapp,
+    sms: t.chSms,
+    call: t.chCall,
+  };
+  const chIcon: Record<Channel, typeof Mail> = {
+    email: Mail,
+    whatsapp: MessageCircle,
+    sms: MessageSquareText,
+    call: Phone,
+  };
+
+  const resetForm = () => {
+    setF({
+      ownerName: '',
+      email: '',
+      businessName: '',
+      websiteOrProfile: '',
+      phone: '',
+      preferredChannel: 'email',
+      needs: '',
+      tcpaConsent: false,
+      website: '',
+    });
+    formStartedAtRef.current = Date.now();
+    setErr(null);
+    setState('idle');
+  };
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    const emailTrim = f.email.trim();
+    const phoneDigits = f.phone.replace(/\D/g, '');
     if (f.ownerName.trim().length < 2) return setErr({ field: 'ownerName', key: 'errName' });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailTrim)) return setErr({ field: 'email', key: 'errEmail' });
     if (f.businessName.trim().length < 2) return setErr({ field: 'businessName', key: 'errBiz' });
-    if (f.phone.replace(/\D/g, '').length < 10) return setErr({ field: 'phone', key: 'errPhone' });
-    if (f.sourceOfCustomers === '' || f.currentContactMethod === '') return setErr({ field: 'qs', key: 'errQs' });
+    if (f.phone.trim() !== '' && phoneDigits.length < 10) return setErr({ field: 'phone', key: 'errPhone' });
+    if (f.needs.trim().length < 10) return setErr({ field: 'needs', key: 'errNeeds' });
     if (!f.tcpaConsent) return setErr({ field: 'tcpaConsent', key: 'errConsent' });
+
     setState('sending');
     setErr(null);
-    const payload = { ...f, sourceOfCustomers: t.sourceOpts[Number(f.sourceOfCustomers)], currentContactMethod: t.contactOpts[Number(f.currentContactMethod)] };
     try {
-      const res = await fetch('/api/diagnosis', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+      const res = await fetch('/api/diagnosis', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...f,
+          email: emailTrim,
+          formStartedAt: formStartedAtRef.current,
+        }),
+      });
       if (!res.ok) {
         setState('idle');
-        return setErr({ key: res.status === 429 ? 'errRate' : res.status === 400 ? 'errInvalid' : 'errNet' });
+        return setErr({
+          key: res.status === 429 ? 'errRate' : res.status === 400 ? 'errInvalid' : 'errNet',
+        });
       }
       setState('sent');
     } catch {
@@ -448,7 +594,8 @@ export function Request({ t }: T) {
     }
   };
 
-  const field = 'min-h-[52px] w-full border-0 border-b-2 bg-transparent px-0 text-[17px] text-ul-ink placeholder:text-ul-lead/70 focus:border-ul-signal focus:outline-none focus:ring-0';
+  const field =
+    'min-h-[52px] w-full border-0 border-b-2 bg-transparent px-0 text-[17px] text-ul-ink placeholder:text-ul-lead/65 focus:border-ul-signal focus:outline-none focus:ring-0';
   const bd = (k: string) => (err?.field === k ? 'border-ul-signal-ink' : 'border-ul-ink/25 hover:border-ul-ink/50');
   const label = 'ul-label mb-1 block text-ul-lead';
 
@@ -468,9 +615,12 @@ export function Request({ t }: T) {
             ))}
           </ul>
           {state === 'sent' && (
-            <div className="mt-8 border-l-4 border-ul-signal bg-ul-ink-2 p-5" role="status">
+            <div className="mt-8 border-l-4 border-ul-signal bg-ul-ink-2 p-6" role="status">
               <p className="font-display text-xl font-semibold text-ul-bone">{t.sentTitle}</p>
               <p className="mt-1 text-ul-ash">{t.sentText}</p>
+              <button type="button" onClick={resetForm} className="ul-key ul-key-ghost mt-5 min-h-[44px] px-4 text-sm text-ul-bone">
+                {t.fmAgain}
+              </button>
             </div>
           )}
         </div>
@@ -483,43 +633,156 @@ export function Request({ t }: T) {
           </div>
           <div className="grid gap-7">
             <div className="grid gap-7 md:grid-cols-2">
-              <div><label htmlFor="f-name" className={label}>{t.fmName}</label><input id="f-name" autoComplete="name" maxLength={80} value={f.ownerName} onChange={(e) => set('ownerName', e.target.value)} aria-invalid={err?.field === 'ownerName'} className={`${field} ${bd('ownerName')}`} /></div>
-              <div><label htmlFor="f-biz" className={label}>{t.fmBiz}</label><input id="f-biz" autoComplete="organization" maxLength={100} value={f.businessName} onChange={(e) => set('businessName', e.target.value)} aria-invalid={err?.field === 'businessName'} className={`${field} ${bd('businessName')}`} /></div>
+              <div>
+                <label htmlFor="f-name" className={label}>{t.fmName}</label>
+                <input
+                  id="f-name"
+                  required
+                  autoComplete="name"
+                  maxLength={80}
+                  placeholder={t.fmNamePh}
+                  value={f.ownerName}
+                  onChange={(e) => set('ownerName', e.target.value)}
+                  aria-invalid={err?.field === 'ownerName'}
+                  className={`${field} ${bd('ownerName')}`}
+                />
+              </div>
+              <div>
+                <label htmlFor="f-email" className={label}>{t.fmEmail}</label>
+                <input
+                  id="f-email"
+                  type="email"
+                  required
+                  autoComplete="email"
+                  maxLength={120}
+                  placeholder={t.fmEmailPh}
+                  value={f.email}
+                  onChange={(e) => set('email', e.target.value)}
+                  aria-invalid={err?.field === 'email'}
+                  className={`${field} ${bd('email')}`}
+                />
+              </div>
             </div>
-            <div><label htmlFor="f-phone" className={label}>{t.fmPhone}</label><input id="f-phone" type="tel" inputMode="tel" autoComplete="tel" maxLength={20} value={f.phone} onChange={(e) => set('phone', e.target.value)} aria-invalid={err?.field === 'phone'} className={`${field} ${bd('phone')}`} /></div>
+
+            <div className="grid gap-7 md:grid-cols-2">
+              <div>
+                <label htmlFor="f-biz" className={label}>{t.fmBiz}</label>
+                <input
+                  id="f-biz"
+                  required
+                  autoComplete="organization"
+                  maxLength={100}
+                  placeholder={t.fmBizPh}
+                  value={f.businessName}
+                  onChange={(e) => set('businessName', e.target.value)}
+                  aria-invalid={err?.field === 'businessName'}
+                  className={`${field} ${bd('businessName')}`}
+                />
+              </div>
+              <div>
+                <label htmlFor="f-phone" className={label}>{t.fmPhoneOpt}</label>
+                <input
+                  id="f-phone"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="tel"
+                  maxLength={20}
+                  placeholder={t.fmPhonePh}
+                  value={f.phone}
+                  onChange={(e) => set('phone', e.target.value)}
+                  aria-invalid={err?.field === 'phone'}
+                  className={`${field} ${bd('phone')}`}
+                />
+              </div>
+            </div>
+
+            <div>
+              <label htmlFor="f-profile" className={label}>{t.fmWebsite}</label>
+              <input
+                id="f-profile"
+                type="url"
+                maxLength={200}
+                placeholder={t.fmWebsitePh}
+                value={f.websiteOrProfile}
+                onChange={(e) => set('websiteOrProfile', e.target.value)}
+                aria-describedby="f-profile-hint"
+                className={`${field} ${bd('websiteOrProfile')}`}
+              />
+              <p id="f-profile-hint" className="mt-2 text-[13.5px] leading-snug text-ul-lead">
+                {t.fmWebsiteHint}
+              </p>
+            </div>
+
             <div>
               <span id="ch-label" className={label}>{t.fmChannel}</span>
-              <div className="mt-2 grid grid-cols-3 border border-ul-ink" role="group" aria-labelledby="ch-label">
-                {(['whatsapp', 'sms', 'call'] as Channel[]).map((k, i) => {
+              <div className="mt-2 grid grid-cols-2 border border-ul-ink sm:grid-cols-4" role="group" aria-labelledby="ch-label">
+                {(['email', 'whatsapp', 'sms', 'call'] as Channel[]).map((k, i) => {
                   const I = chIcon[k];
                   const on = f.preferredChannel === k;
                   return (
-                    <button key={k} type="button" aria-pressed={on} onClick={() => set('preferredChannel', k)} className={`inline-flex min-h-[52px] items-center justify-center gap-2 text-[15px] font-semibold transition-colors ${i > 0 ? 'border-l border-ul-ink' : ''} ${on ? 'bg-ul-ink text-ul-bone' : 'text-ul-ink hover:bg-ul-sand'}`}>
-                      <I className={`size-4 ${on ? 'text-ul-signal' : ''}`} aria-hidden />{chLabel[k]}
+                    <button
+                      key={k}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => set('preferredChannel', k)}
+                      className={`inline-flex min-h-[52px] items-center justify-center gap-2 text-[14px] font-semibold transition-colors ${i > 0 ? 'border-t border-ul-ink sm:border-l sm:border-t-0' : ''} ${on ? 'bg-ul-ink text-ul-bone' : 'text-ul-ink hover:bg-ul-sand'}`}
+                    >
+                      <I className={`size-4 ${on ? 'text-ul-signal' : ''}`} aria-hidden />
+                      {chLabel[k]}
                     </button>
                   );
                 })}
               </div>
             </div>
-            <div className="grid gap-7 md:grid-cols-2 md:items-end">
-              <div><label htmlFor="f-src" className={label}>{t.fmSource}</label>
-                <select id="f-src" value={f.sourceOfCustomers} onChange={(e) => set('sourceOfCustomers', e.target.value)} className={`${field} ${err?.field === 'qs' && !f.sourceOfCustomers ? 'border-ul-signal-ink' : 'border-ul-ink/25'}`}>
-                  <option value="">{t.choose}</option>{t.sourceOpts.map((o, i) => <option key={o} value={String(i)}>{o}</option>)}
-                </select></div>
-              <div><label htmlFor="f-ct" className={label}>{t.fmContact}</label>
-                <select id="f-ct" value={f.currentContactMethod} onChange={(e) => set('currentContactMethod', e.target.value)} className={`${field} ${err?.field === 'qs' && !f.currentContactMethod ? 'border-ul-signal-ink' : 'border-ul-ink/25'}`}>
-                  <option value="">{t.choose}</option>{t.contactOpts.map((o, i) => <option key={o} value={String(i)}>{o}</option>)}
-                </select></div>
+
+            <div>
+              <label htmlFor="f-needs" className={label}>{t.fmNeeds}</label>
+              <textarea
+                id="f-needs"
+                required
+                rows={3}
+                maxLength={1000}
+                placeholder={t.fmNeedsPh}
+                value={f.needs}
+                onChange={(e) => set('needs', e.target.value)}
+                aria-invalid={err?.field === 'needs'}
+                className={`w-full resize-y border-0 border-b-2 bg-transparent py-2.5 text-[16px] leading-relaxed text-ul-ink placeholder:text-ul-lead/65 focus:border-ul-signal focus:outline-none focus:ring-0 ${bd('needs')}`}
+              />
             </div>
-            {/* Honeypot: hidden from people, bots fill it; the API drops those requests. */}
-            <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true"><label htmlFor="f-web">Website</label><input id="f-web" tabIndex={-1} autoComplete="off" value={f.website} onChange={(e) => set('website', e.target.value)} /></div>
+
+            {/* Honeypot: hidden from people, bots fill it; the API blocks and drops those requests. */}
+            <div className="absolute -left-[9999px] h-px w-px overflow-hidden" aria-hidden="true">
+              <label htmlFor="f-hp-website">Website</label>
+              <input
+                id="f-hp-website"
+                name="website"
+                tabIndex={-1}
+                autoComplete="off"
+                value={f.website}
+                onChange={(e) => set('website', e.target.value)}
+              />
+            </div>
+
             <label className="grid cursor-pointer grid-cols-[24px_1fr] gap-3 text-[15px] leading-snug text-ul-lead">
-              <input type="checkbox" checked={f.tcpaConsent} onChange={(e) => set('tcpaConsent', e.target.checked)} className="mt-0.5 size-[22px] accent-[rgb(var(--ul-ink))]" />
+              <input
+                type="checkbox"
+                required
+                checked={f.tcpaConsent}
+                onChange={(e) => set('tcpaConsent', e.target.checked)}
+                className="mt-0.5 size-[22px] accent-[rgb(var(--ul-ink))]"
+              />
               <span className={err?.field === 'tcpaConsent' ? 'text-ul-signal-ink' : ''}>{t.consent}</span>
             </label>
-            {err && <p className="font-semibold text-ul-signal-ink" role="alert">{t[err.key]}</p>}
+
+            {err && (
+              <p className="font-semibold text-ul-signal-ink" role="alert">
+                {t[err.key]}
+              </p>
+            )}
+
             <button type="submit" disabled={state !== 'idle'} className="ul-key w-full text-[17px]">
-              {state === 'sending' ? t.fmSending : t.formSubmit}<ArrowRight className="size-5" aria-hidden />
+              {state === 'sending' ? t.fmSending : t.formSubmit}
+              <ArrowRight className="size-5" aria-hidden />
             </button>
           </div>
         </form>
