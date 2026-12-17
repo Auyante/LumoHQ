@@ -134,7 +134,7 @@ const DEMOS: DemoItem[] = [
     group: 'deployed',
     name: 'Iamexsa',
     href: '/demos/iamexsa',
-    image: '/images/demos/iamexsa.webp',
+    image: '/images/demos/iamexsa-preview.webp',
     es: {
       badge: 'Propuesta web · Industria energética',
       sector: 'Web corporativa · Ductos e hidrocarburos',
