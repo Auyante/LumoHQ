@@ -18,6 +18,7 @@ export default function robots(): MetadataRoute.Robots {
           '/demos/cardiolandaeta-integral',
           '/demos/cardiolandaeta-profesional',
           '/demos/cardiolandaeta-esencial',
+          '/demos/petro-uranium',
         ],
       },
     ],

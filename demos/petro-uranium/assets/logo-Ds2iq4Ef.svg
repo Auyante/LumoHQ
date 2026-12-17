@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 110" role="img" aria-label="Petro Uranium R.L.">
+  <defs>
+    <linearGradient id="pu-swoosh" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#8f1420"/>
+      <stop offset=".55" stop-color="#D7263D"/>
+      <stop offset="1" stop-color="#F26A4B"/>
+    </linearGradient>
+    <linearGradient id="pu-star" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F59E0B"/>
+      <stop offset=".5" stop-color="#F26A4B"/>
+      <stop offset="1" stop-color="#D7263D"/>
+    </linearGradient>
+  </defs>
+  <!-- estrella -->
+  <g transform="translate(52,46)">
+    <path d="M0,-44 L11.4,-13.1 L44,-13.6 L17.7,5.6 L27.2,36 L0,17.6 L-27.2,36 L-17.7,5.6 L-44,-13.6 L-11.4,-13.1 Z" fill="#2A2E34" stroke="#454B54" stroke-width="1.2"/>
+    <path d="M0,-44 L11.4,-13.1 L44,-13.6 L17.7,5.6 L0,17.6 Z" fill="url(#pu-star)"/>
+  </g>
+  <!-- swoosh -->
+  <path d="M18,96 C90,100 170,88 218,62 L206,54 C160,76 92,88 22,88 Z" fill="url(#pu-swoosh)"/>
+  <!-- texto en tinta clara para cabecera/pie oscuro -->
+  <text x="106" y="34" font-family="Oswald, 'Arial Narrow', sans-serif" font-weight="600" font-size="17" letter-spacing="1.5" fill="#F2F0EC">ASOC. COOP.</text>
+  <text x="104" y="66" font-family="Oswald, 'Arial Narrow', sans-serif" font-weight="700" font-size="30" letter-spacing="2" fill="#F2F0EC">PETRO <tspan fill="#D7263D">URANIUM</tspan><tspan font-size="14" dy="-10" fill="#F2F0EC"> R.L.</tspan></text>
+</svg>

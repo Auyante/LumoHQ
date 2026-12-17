@@ -7,7 +7,7 @@ const compat = new FlatCompat({ baseDirectory: dirname(fileURLToPath(import.meta
 export default [
   ...compat.extends('next/core-web-vitals', 'next/typescript'),
   {
-    ignores: ['.next/**', 'node_modules/**', 'scripts/**', 'prisma/**', 'next-env.d.ts', '*.config.*'],
+    ignores: ['.next/**', 'node_modules/**', 'scripts/**', 'prisma/**', 'demos/**', 'next-env.d.ts', '*.config.*'],
   },
   {
     rules: {

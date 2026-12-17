@@ -220,6 +220,29 @@ const DEMOS: DemoItem[] = [
       cta: 'Explore Essential Plan',
     },
   },
+  {
+    slug: 'petro-uranium',
+    num: '09',
+    category: 'corporate',
+    group: 'deployed',
+    name: 'Petro Uranium R.L.',
+    href: '/demos/petro-uranium',
+    image: '/images/demos/petro-uranium.webp',
+    es: {
+      badge: 'Propuesta web · Industria Petrolera',
+      sector: 'Web corporativa · Energía',
+      blurb: 'Sitio corporativo para servicios petroleros en Monagas: 7 líneas operativas, panel simulado de telemetría Well Testing, galería en campo y contacto.',
+      tags: ['Well Testing', 'Telemetría UI', 'Galería'],
+      cta: 'Explorar Petro Uranium',
+    },
+    en: {
+      badge: 'Web proposal · Oil & Gas Services',
+      sector: 'Corporate website · Energy',
+      blurb: 'Corporate showcase for oilfield services: 7 operational lines, simulated Well Testing telemetry panel, field gallery, and service request.',
+      tags: ['Well Testing', 'Telemetry UI', 'Field gallery'],
+      cta: 'Explore Petro Uranium',
+    },
+  },
 ];
 
 const COPY = {
@@ -230,9 +253,9 @@ const COPY = {
     lede: 'Explora todos nuestros ejemplos con identidad propia, experiencias interactivas cliente/dueño y propuestas desplegadas por sector y nivel de plan.',
     filtersLabel: 'Filtrar demos por categoría',
     filters: [
-      { key: 'all', label: 'Todos (8)' },
+      { key: 'all', label: 'Todos (9)' },
       { key: 'local', label: 'Negocios Locales (4)' },
-      { key: 'corporate', label: 'Webs Corporativas (1)' },
+      { key: 'corporate', label: 'Webs Corporativas (2)' },
       { key: 'health', label: 'Sector Salud / Planes (3)' },
     ] as { key: CategoryKey; label: string }[],
     groups: {
@@ -252,9 +275,9 @@ const COPY = {
     lede: 'Explore all our signature business showcases, interactive client/owner experiences, and deployed industry proposals.',
     filtersLabel: 'Filter demos by category',
     filters: [
-      { key: 'all', label: 'All (8)' },
+      { key: 'all', label: 'All (9)' },
       { key: 'local', label: 'Local Businesses (4)' },
-      { key: 'corporate', label: 'Corporate Sites (1)' },
+      { key: 'corporate', label: 'Corporate Sites (2)' },
       { key: 'health', label: 'Healthcare / Plans (3)' },
     ] as { key: CategoryKey; label: string }[],
     groups: {
